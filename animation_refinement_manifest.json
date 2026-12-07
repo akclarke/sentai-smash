@@ -1,0 +1,162 @@
+{
+  "generated": "2026-08-14",
+  "purpose": "Animation-reference handoff for Sprite Animation Refinement.",
+  "references": [
+    {
+      "character": "TimeRed",
+      "file": "uploaded: 6a91c895-dc73-4dda-b74a-9fb4d01649a5.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "notes": "Timeranger reference board; duplicate copy also uploaded."
+    },
+    {
+      "character": "RyusoulRed",
+      "file": "uploaded: 07bf9b15-02fa-4950-87a3-7ba85db13b3c.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "notes": "Ryusoulger reference board."
+    },
+    {
+      "character": "GekiViolet",
+      "file": "uploaded: 14faf866-7997-4ae4-941d-2cb481238f06.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "notes": "16-column Gekiranger animation reference."
+    },
+    {
+      "character": "RedRacer",
+      "file": "uploaded: 1088a542-6033-46d4-8d29-7b1f530762ec.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "notes": "Carranger Gear Shift reference board."
+    }
+  ],
+  "engine_animation_keys": {
+    "time": [
+      "idle",
+      "walk",
+      "run",
+      "jumpstart",
+      "jump",
+      "jumpapex",
+      "jumpfall",
+      "landing",
+      "light1",
+      "light2",
+      "light3",
+      "attack",
+      "crouchatk",
+      "heavy",
+      "nair",
+      "fair",
+      "bair",
+      "uair",
+      "dair",
+      "block",
+      "hurt",
+      "hurtheavy"
+    ],
+    "racer": [
+      "idle",
+      "walk",
+      "run",
+      "jumpstart",
+      "jump",
+      "jumpapex",
+      "jumpfall",
+      "landing",
+      "light1",
+      "light2",
+      "light3",
+      "attack",
+      "crouchatk",
+      "heavy",
+      "nair",
+      "fair",
+      "bair",
+      "uair",
+      "dair",
+      "block",
+      "hurt",
+      "hurtheavy"
+    ],
+    "geki": [
+      "idle",
+      "walk",
+      "run",
+      "jumpstart",
+      "jump",
+      "jumpapex",
+      "jumpfall",
+      "landing",
+      "light1",
+      "light2",
+      "light3",
+      "attack",
+      "crouchatk",
+      "heavy",
+      "finisher",
+      "nair",
+      "fair",
+      "bair",
+      "uair",
+      "dair",
+      "block",
+      "hurt",
+      "hurtheavy",
+      "howlfire",
+      "feralrush",
+      "pounce",
+      "ascent",
+      "packcast"
+    ],
+    "ryusoul": [
+      "idle",
+      "walk",
+      "run",
+      "jumpstart",
+      "jumpapex",
+      "jumpfall",
+      "landing",
+      "hurt",
+      "hurtheavy",
+      "block",
+      "light1",
+      "light2",
+      "light3",
+      "heavy",
+      "crouchatk",
+      "draw",
+      "nair",
+      "fair",
+      "bair",
+      "uair",
+      "dair",
+      "tyranno",
+      "tricera",
+      "ptera",
+      "ankylo",
+      "brachio",
+      "saber",
+      "airtrex",
+      "airtricera",
+      "airptera",
+      "airsaber",
+      "burst",
+      "jump",
+      "attack"
+    ]
+  },
+  "implementation": {
+    "game.js": "Corrected side-special HUD cooldown routing: spCool3 for direction/subject kits, spCoolS for RyusoulRed.",
+    "asset_finding": "TimeRed and RedRacer currently have the shared standard body animation set, not dedicated body keys for every reference-board special sequence; no fake duplicate aliases were added."
+  }
+}

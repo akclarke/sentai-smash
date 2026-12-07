@@ -1,0 +1,149 @@
+{
+  "_source": "gokaired v1.png (887x1774, 25 rows, gutter x0..83, header y0..20). Sliced by slice_gokaired.py.",
+
+  "_indexing": "[row, figure] -- figure is the Nth content cluster in that row, NOT a fixed grid column. Only row 0 fills all sixteen sheet columns. Every index below was read off the contact sheet from `python slice_gokaired.py \"../gokaired v1.png\" --dump out/`; they have NOT been eyeballed in-engine, so run the game and check before trusting a frame. Re-check the whole file after any change to GAPX/GAPX_ROW/SPLITS in slice_gokaired.py.",
+
+  "_fx_indexing": "An `fx` entry is [row, figure]; a three-element [row, figure, object] entry pulls one connected component out of that cell (see objects() in the slicer, and `--objects r,f out/` to list them). That is how a single bolt comes out of a four-bolt spray cell.",
+  "_fxcuts": "Some cells are STORYBOARDS rather than sprites and cannot be split by connected components -- the mortar cell draws flash/shell/explosion/shell with one continuous arc joining them, the hook cell is character + 350px of chain + trident tip, and the gatling tracers overlap. Handing those to the engine whole is what made the projectiles render as giant blocks. `fxcuts` derives a usable sprite by cutting a fractional x window out of an extracted cell and trimming it back to its own content. Fractions below were measured off the column-density profile of each cell, not guessed.",
+
+  "_rows": {
+    "0": "idle & movement (14): idle 0-5, walk 6-9, run 10-13",
+    "1": "jumping (10)",
+    "2": "defence & damage (12): guard 0-4, launch/tumble 5-7, downed & rise 8-10, stance 11",
+    "3": "jab chain & dash attack (7 after SPLITS): jabs 0-2, gun jab 3, dash 4-5, trailing arc 6",
+    "4": "tilts & low sweep (4) -- SPARE, see _redistribution",
+    "5": "neutral heavy GOKAI BLAST (9): windup 0-5, slash fx 6-7, release + burst 8",
+    "6": "directional saber heavies (7 after SPLITS): side 0-1, up 2-3, arc fx 4, down 5-6",
+    "7": "aerials N-AIR & F-AIR (9)",
+    "8": "aerials B-AIR / U-AIR / D-AIR (8)",
+    "9": "neutral special RED KEY, MagiRed Soul (10): cast 0-5, release 6, fireball fx 7-9",
+    "10": "neutral special BLUE KEY, Slash Wave (8): cast 0-4, crescent fx 5-7",
+    "11": "neutral special GREEN / YELLOW / PINK keys (10): cast 0-3, shot fx 4-9",
+    "12": "side special SABER HOOK (2): anchor pose 0, full-width tether object 1 -- see _row12",
+    "13": "up special GOKAI JET (8): cast 0-1, ride 2-5, ring fx 6-7",
+    "14": "down special GALLEON BUSTER: RED Chest Blast (6): poses 0-4, beam 5",
+    "15": "down special GALLEON BUSTER: BLUE Combat Claw (8)",
+    "16": "down special GALLEON BUSTER: GREEN Gatling (5): poses 0-3, spray 4",
+    "17": "down special GALLEON BUSTER: YELLOW Blade Launch (11): poses 0-6, blades 7/9/10, figure+blades 8",
+    "18": "down special GALLEON BUSTER: PINK Mortar (4): poses 0-2, lob arc + splash 3",
+    "19": "ultimate STANDBY GALLEON BUSTER (9): figures 0/2/4/6/8, ranger-key icon grids 1/3/5/7",
+    "20": "ultimate FIRE GALLEON BUSTER (4): poses 0-2, Gokai Galleon 3 -- the Rising Strike IS the ship",
+    "21": "grabs & throws (7)",
+    "22": "victory & taunt (6): poses 0-3, galleon cameo 4-5",
+    "23": "HUD & icons (13): ranger key faces 0-4, emblem 5, weapons 6, buster parts 7-8, assembled buster 9, meter bars 10-12",
+    "24": "teammate palettes (6): Joe blue 0, Don green 1-2, Luka yellow 3, dark pair 4-5 -- see _palette"
+  },
+
+  "_redistribution": "The sheet draws directional saber heavies on row 6 but the engine has one flat `heavy` slot (brief section 3a). Taking the brief's redistribute plan: row 5 is `heavy`; row 6's side pair becomes combo stage 3 (`light3`); row 6's down pair becomes `crouchatk`; row 6's up pair is left for the Gokai Jet hitbox art. That leaves row 4's tilts & low sweep with no home -- exactly the same dangling row FiveRed has. Nothing calls them yet.",
+
+  "_row12": "SABER HOOK is one 400px-wide object plus a separate anchor pose, not N frames. `saberhook` below uses only the anchor pose; the line itself is exported as the `grhook` fx and must be drawn as a tiling asset (anchor / repeatable mid / trident tip), not scaled. Do not add r12f1 to an anim.",
+
+  "_palette": "Row 24 gives Joe (blue), Don (green, two poses), Luka (yellow) and a PAIR OF NEAR-BLACK figures -- 8 saturated pixels between them. There is no pink/Ahim palette on this sheet, and row 23's fifth key face is greyscale silver, not pink. The brief's fifth key (`id:'pink'`, `col:'#f070b0'`, `icon:'grkeypink'`) has no art behind it. `grkeysilver` below is named for what was actually drawn.",
+
+  "fps": {
+    "idle": 6, "walk": 10, "run": 12,
+    "jumpstart": 14, "jump": 8, "jumpapex": 8, "jumpfall": 10, "landing": 16,
+    "block": 6, "stance": 6, "hurt": 10, "hurtheavy": 10,
+    "light1": 14, "light2": 14, "light3": 13, "crouchatk": 13, "dashatk": 13,
+    "gokaiblast": 11,
+    "nair": 12, "fair": 12, "bair": 12, "uair": 12, "dair": 11,
+    "castneutral": 12, "castblue": 12, "castkeys": 12,
+    "saberhook": 12, "gokaijet": 13,
+    "chestblast": 12, "combatclaw": 12, "gatling": 14, "bladelaunch": 12, "mortar": 11,
+    "grstandby": 8, "grfinish": 10,
+    "grab": 12, "throw": 12, "victory": 8
+  },
+
+  "anims": {
+    "idle":      [[0,0],[0,1],[0,2],[0,3],[0,4],[0,5]],
+    "walk":      [[0,6],[0,7],[0,8],[0,9]],
+    "run":       [[0,10],[0,11],[0,12],[0,13]],
+
+    "jumpstart": [[1,0],[1,1]],
+    "jump":      [[1,2],[1,3]],
+    "jumpapex":  [[1,4]],
+    "jumpfall":  [[1,5],[1,6]],
+    "landing":   [[1,8],[1,9]],
+
+    "block":     [[2,0],[2,1]],
+    "stance":    [[2,11]],
+    "hurt":      [[2,2],[2,3],[2,4]],
+    "hurtheavy": [[2,5],[2,6],[2,7]],
+
+    "light1":    [[3,0],[3,1]],
+    "light2":    [[3,2],[3,3]],
+    "light3":    [[6,0],[6,1]],
+    "crouchatk": [[6,5],[6,6]],
+    "dashatk":   [[3,4],[3,5]],
+
+    "gokaiblast": [[5,0],[5,2],[5,4],[5,5],[5,8,{"x":[0.00,0.43]}]],
+
+    "nair": [[7,0],[7,1],[7,2]],
+    "fair": [[7,3],[7,4]],
+    "bair": [[8,0],[8,1]],
+    "uair": [[8,3],[8,4]],
+    "dair": [[8,5],[8,6]],
+
+    "castneutral": [[9,0],[9,1],[9,2],[9,3],[9,4],[9,5],[9,6]],
+    "castblue":    [[10,0],[10,1],[10,2],[10,3],[10,4]],
+    "castkeys":    [[11,0],[11,1],[11,2],[11,3]],
+
+    "saberhook": [[12,0]],
+    "gokaijet":  [[13,0],[13,1],[13,2],[13,3],[13,4],[13,5]],
+
+    "chestblast":  [[14,0],[14,1],[14,2],[14,3],[14,4]],
+    "combatclaw":  [[15,0],[15,1],[15,2],[15,3],[15,4],[15,5],[15,6],[15,7]],
+    "gatling":     [[16,0],[16,1],[16,2],[16,3]],
+    "bladelaunch": [[17,0],[17,1],[17,2],[17,3],[17,4],[17,5],[17,6]],
+    "mortar":      [[18,0],[18,1],[18,2]],
+
+    "grstandby": [[19,0],[19,2],[19,4],[19,6],[19,8]],
+    "grfinish":  [[20,0],[20,1],[20,2]],
+
+    "grab":    [[21,0],[21,1],[21,2]],
+    "throw":   [[21,3],[21,4],[21,5],[21,6]],
+    "victory": [[22,0],[22,1],[22,2],[22,3]]
+  },
+
+  "fx": {
+    "grfire":     [9,9],
+    "grfire2":    [9,8],
+    "grburst":    [9,7],
+    "grwave":     [10,5],
+    "grwave2":    [10,7],
+    "grbolt":     [11,4,1],
+    "grbolt2":    [11,5,1],
+    "grbloom":    [11,6,2],
+    "grbloom2":   [11,6,1],
+    "grarrow":    [11,8,1],
+    "grhook":     [12,1],
+    "grring":     [13,6],
+    "grring2":    [13,7],
+    "grchest":    [14,5],
+    "grspray":    [16,4],
+    "grblade":    [17,9,0],
+    "grmortar":   [18,3,1],
+    "grslash":    [5,6],
+    "grslash2":   [5,7],
+    "grdasharc":  [3,6],
+    "grsaberarc": [6,4],
+    "grgalleon":  [20,3],
+    "grkeyred":    [23,0],
+    "grkeyblue":   [23,1],
+    "grkeygreen":  [23,2],
+    "grkeyyellow": [23,3],
+    "grkeysilver": [23,4],
+    "gremblem":   [23,5],
+    "grbuster":   [23,9]
+  },
+
+  "fxcuts": {
+    "grhooktip":  { "from": [12,1],   "x": [0.92, 1.00] },
+    "grdart":     { "from": [11,5,0], "x": [0.00, 1.00], "y": [0.40, 1.00] },
+    "grbullet":   { "from": [16,4,0], "x": [0.56, 0.70], "y": [0.00, 0.60] },
+    "grshell":    { "from": [18,3,1], "x": [0.93, 1.00] },
+    "grblast":    { "from": [18,3,1], "x": [0.47, 0.81] },
+    "grgokaiblast": { "from": [5,8],  "x": [0.44, 1.00] },
+    "grbeam":     { "from": [14,5],  "x": [0.62, 1.00] }
+  }
+}

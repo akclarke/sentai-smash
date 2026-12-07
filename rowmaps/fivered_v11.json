@@ -1,0 +1,59 @@
+{
+  "_source": "fivered v1-1.png (985x1597, 26 rows, gutter x0..111, header y0..24)",
+  "_why": "FiveRed's fighter atlas stays on v1-3 -- this export exists only to SUPPLY ART that v1-3 does not draw. v1-3's teammate row gives one pose per sibling, so the cameo assists could only hold a single frame; v1-1 row 25 draws each sibling THREE times plus Arthur G6, which is a real animation. Its figures are also a consistent ~77px tall, where v1-3 mixes 104px portraits with 50-62px action poses -- that mismatch had the assists rendering at roughly half FiveRed's height. Indices were read off the contact sheet, and the grouping is consecutive triples confirmed against the rendered row.",
+  "_grouping": "f00-02 FiveBlue | f03-05 FiveBlack | f06-08 FivePink | f09-11 FiveYellow | f12 Arthur G6",
+  "fx": {
+    "frblue0": [
+      25,
+      0
+    ],
+    "frblue1": [
+      25,
+      1
+    ],
+    "frblue2": [
+      25,
+      2
+    ],
+    "frblack0": [
+      25,
+      3
+    ],
+    "frblack1": [
+      25,
+      4
+    ],
+    "frblack2": [
+      25,
+      5
+    ],
+    "frpink0": [
+      25,
+      6
+    ],
+    "frpink1": [
+      25,
+      7
+    ],
+    "frpink2": [
+      25,
+      8
+    ],
+    "fryellow0": [
+      25,
+      9
+    ],
+    "fryellow1": [
+      25,
+      10
+    ],
+    "fryellow2": [
+      25,
+      11
+    ],
+    "frg6b": [
+      25,
+      12
+    ]
+  }
+}

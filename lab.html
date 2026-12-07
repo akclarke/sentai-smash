@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentai Lab</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --plane:      #0d0d0b;
+    --surface:    #12120f;
+    --surface-2:  #1a1a16;
+    --ink:        #ffffff;
+    --ink-2:      #c3c2b7;
+    --muted:      #898781;
+    --grid:       #26261f;
+    --axis:       #383830;
+    --context:    #454539;   /* the un-named series behind the highlighted ones */
+    --hairline:   rgba(255,255,255,0.10);
+    --good:       #0ca30c;
+    --warning:    #fab219;
+    --critical:   #d03b3b;
+    /* validated dark categorical palette, fixed order, never cycled */
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+    --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--plane); color: var(--ink);
+    font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 80px; }
+
+  header { border-bottom: 1px solid var(--hairline); background: var(--plane);
+           position: sticky; top: 0; z-index: 10; }
+  .head-in { max-width: 1180px; margin: 0 auto; padding: 18px 20px 0; }
+  h1 { margin: 0; font-size: 19px; letter-spacing: .14em; text-transform: uppercase; }
+  h1 span { color: var(--s8); }
+  .sub { color: var(--muted); font-size: 12.5px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  nav { display: flex; gap: 2px; margin-top: 16px; flex-wrap: wrap; }
+  nav button {
+    background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted);
+    font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
+    padding: 10px 14px; cursor: pointer;
+  }
+  nav button:hover { color: var(--ink-2); }
+  nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--s8); }
+
+  section { display: none; padding-top: 26px; }
+  section.on { display: block; }
+  h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+       color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+  .note { color: var(--ink-2); font-size: 13px; max-width: 68ch; margin: 0 0 20px; }
+  .note code, code { font-family: var(--mono); font-size: .92em; color: var(--s4); }
+
+  /* ---- verdict banner ---- */
+  .verdict { display: flex; align-items: center; gap: 12px; padding: 16px 18px;
+             border: 1px solid var(--hairline); border-radius: 8px; background: var(--surface);
+             margin-bottom: 26px; }
+  .verdict .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .verdict.pass .dot { background: var(--good); }
+  .verdict.fail .dot { background: var(--critical); }
+  .verdict b { font-size: 15px; }
+  .verdict span { color: var(--muted); font-size: 13px; }
+
+  .finding-group { border: 1px solid var(--hairline); border-radius: 8px;
+                   background: var(--surface); margin-bottom: 12px; overflow: hidden; }
+  .finding-group > h3 { margin: 0; padding: 12px 16px; font-size: 13px; background: var(--surface-2);
+                        display: flex; justify-content: space-between; align-items: center; }
+  .finding-group > h3 em { font-style: normal; color: var(--muted); font-weight: 400;
+                           font-variant-numeric: tabular-nums; }
+  .finding-group ul { margin: 0; padding: 8px 0; list-style: none; }
+  .finding-group li { display: flex; gap: 16px; padding: 5px 16px; font-family: var(--mono); font-size: 12.5px; }
+  .finding-group li b { font-weight: 500; min-width: 260px; }
+  .finding-group li span { color: var(--muted); }
+
+  /* ---- tables ---- */
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; border: 1px solid var(--hairline); border-radius: 8px; background: var(--surface); }
+  th, td { text-align: right; padding: 7px 12px; white-space: nowrap; font-size: 12.5px; }
+  th:first-child, td:first-child, th.l, td.l { text-align: left; }
+  thead th { position: sticky; top: 0; background: var(--surface-2); color: var(--muted);
+             font: 600 11px/1.6 var(--sans); letter-spacing: .07em; text-transform: uppercase;
+             border-bottom: 1px solid var(--hairline); cursor: pointer; user-select: none; }
+  thead th:hover { color: var(--ink); }
+  thead th[aria-sort] { color: var(--ink); }
+  thead th[aria-sort="descending"]::after { content: " ↓"; }
+  thead th[aria-sort="ascending"]::after { content: " ↑"; }
+  tbody tr:nth-child(even) { background: rgba(255,255,255,0.018); }
+  tbody tr:hover { background: rgba(255,255,255,0.05); }
+  td.num { font-family: var(--mono); }
+  .swatch { display: inline-block; width: 8px; height: 8px; border-radius: 2px;
+            margin-right: 8px; vertical-align: 1px; }
+  .kind { color: var(--muted); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; }
+
+  /* ---- controls ---- */
+  .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+  select, input[type=search] {
+    background: var(--surface-2); color: var(--ink); border: 1px solid var(--hairline);
+    border-radius: 6px; padding: 7px 10px; font: 13px var(--sans); min-width: 150px;
+  }
+  label.ctl { color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+
+  /* ---- roster cards ---- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .card { border: 1px solid var(--hairline); border-left: 3px solid var(--spine, var(--muted));
+          border-radius: 6px; background: var(--surface); padding: 12px 14px; }
+  .card h3 { margin: 0 0 2px; font-size: 13.5px; }
+  .card .meta { color: var(--muted); font-size: 11.5px; margin-bottom: 10px; }
+  .card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px;
+             font-size: 12px; font-variant-numeric: tabular-nums; }
+  .card dt { color: var(--muted); }
+  .card dd { margin: 0; font-family: var(--mono); }
+
+  /* ---- chart ---- */
+  figure { margin: 0 0 22px; border: 1px solid var(--hairline); border-radius: 8px;
+           background: var(--surface); padding: 18px; }
+  figcaption { color: var(--ink-2); font-size: 13px; margin-bottom: 14px; }
+  figcaption b { color: var(--ink); }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: var(--ink-2); }
+  .legend i { display: inline-block; width: 10px; height: 2px; vertical-align: 3px; margin-right: 6px; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .gridline { stroke: var(--grid); stroke-width: 1; }
+  .axisline { stroke: var(--axis); stroke-width: 1; }
+  .tick { fill: var(--muted); font: 11px var(--sans); font-variant-numeric: tabular-nums; }
+  .axis-title { fill: var(--muted); font: 11px var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+  .dlabel { font: 600 11px var(--sans); }
+  .crosshair { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; }
+  .tip { position: absolute; pointer-events: none; opacity: 0; transition: opacity .08s;
+         background: #000; border: 1px solid var(--hairline); border-radius: 6px;
+         padding: 8px 10px; font-size: 12px; font-variant-numeric: tabular-nums;
+         box-shadow: 0 6px 20px rgba(0,0,0,.6); z-index: 20; min-width: 150px; }
+  .tip h4 { margin: 0 0 6px; font-size: 11px; color: var(--muted); letter-spacing: .07em; text-transform: uppercase; }
+  .tip div { display: flex; justify-content: space-between; gap: 14px; }
+  .tip i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+  .chartbox { position: relative; }
+  .empty { color: var(--muted); padding: 28px; text-align: center; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <h1>SENTAI <span>LAB</span></h1>
+    <div class="sub" id="sub"></div>
+    <nav id="tabs" role="tablist">
+      <button role="tab" data-tab="checks" aria-selected="true">Checks</button>
+      <button role="tab" data-tab="roster">Roster</button>
+      <button role="tab" data-tab="frames">Frames</button>
+      <button role="tab" data-tab="launch">Launch</button>
+      <button role="tab" data-tab="eras">Eras</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section id="checks" class="on">
+    <p class="note">
+      <code>roster_test.js</code> runs 625 real matchups through the engine. This is the layer
+      underneath it: is the roster <em>table</em> sane. A fighter with no ground normal, damage
+      with no active frames, a dropped decimal in a <code>scale</code> — the engine runs all of
+      those without complaint, and the matchup sweep passes.
+    </p>
+    <div id="verdict"></div>
+    <div id="findings"></div>
+  </section>
+
+  <section id="roster">
+    <h2>25 fighters</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="frames">
+    <p class="note">
+      Every move carrying frame data. <b>DMG/F</b> is damage over total commitment
+      (startup + active + recovery) — the cheapest single number for spotting a move doing
+      too much for what it costs. Click a column to sort.
+    </p>
+    <div class="controls">
+      <label class="ctl" for="f-fighter">Fighter</label>
+      <select id="f-fighter"></select>
+      <label class="ctl" for="f-kind">Kind</label>
+      <select id="f-kind"></select>
+      <input type="search" id="f-search" placeholder="filter by move name…">
+    </div>
+    <div class="scroll"><table id="frames-table"></table></div>
+  </section>
+
+  <section id="launch">
+    <p class="note">
+      Launch speed is <code>(base × mul + victim% × scale) / weight × kbMul</code>, straight out
+      of <code>applyHit()</code>. It rises linearly with the victim's damage, and the victim's
+      weight divides it — so this is the same heavy hitting a light and a heavy target very
+      differently. <b>Not</b> a KO percent: that needs the gravity and blast-zone constants
+      out of <code>updatePlayer()</code>.
+    </p>
+    <div class="controls">
+      <label class="ctl" for="l-victim">Victim</label>
+      <select id="l-victim"></select>
+      <label class="ctl" for="l-move">Move</label>
+      <select id="l-move"></select>
+    </div>
+    <figure>
+      <figcaption id="l-caption"></figcaption>
+      <div class="chartbox">
+        <svg id="l-chart" viewBox="0 0 900 340" role="img" aria-label="Launch speed against victim damage percent"></svg>
+        <div class="tip" id="l-tip"></div>
+      </div>
+      <div class="legend" id="l-legend"></div>
+    </figure>
+    <div class="scroll"><table id="launch-table"></table></div>
+  </section>
+
+  <section id="eras">
+    <div id="era-out"></div>
+  </section>
+
+</div>
+
+<script>
+// Injected by build_lab.js. Left null so this file also opens standalone (it just
+// says so, rather than throwing).
+const DATA = /*__ROSTER_DATA__*/ null;
+</script>
+<script>
+(function () {
+  'use strict';
+  if (!DATA) {
+    document.querySelector('.wrap').innerHTML =
+      '<p class="empty">No roster baked in. Run <code>node build_lab.js</code> in the game folder ' +
+      'to regenerate <code>SENTAI-LAB.html</code> from <code>game.js</code>.</p>';
+    return;
+  }
+
+  const F = DATA.fighters;
+  const n = k => (k === undefined || k === null ? 0 : k);
+  const byId = Object.fromEntries(F.map(f => [f.id, f]));
+  const SERIES_COLS = ['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8']
+    .map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+
+  // ---------- shared move helpers (mirrors Move.cs) ----------
+  const total = m => n(m.st) + n(m.ac) + n(m.rc);
+  const dpf   = m => total(m) ? m.dmg / total(m) : 0;
+  const hasFrames = m => n(m.st) > 0 || n(m.ac) > 0 || n(m.rc) > 0;
+  const isSub = m => m.key.endsWith('.proj');
+  const label = m => m.label || m.key;
+
+  function kind(m) {
+    const head = m.key.split('.')[0];
+    if (head === 'light') return 'light';
+    if (head === 'heavy') return 'heavy';
+    if (head === 'combo') return 'combo';
+    if (head === 'crouchatk') return 'crouch';
+    if (head === 'airs') return 'aerial';
+    if (head === 'recovery') return 'recovery';
+    if (head === 'souls' || head === 'gears' || head === 'stances') return 'stance';
+    if (head.indexOf('spec') >= 0 || head.indexOf('special') === 0) return 'special';
+    if (head === 'finish' || head === 'burstspec' || head === 'strike') return 'special';
+    return 'other';
+  }
+
+  // ---------- the launch formula, lifted from applyHit() ----------
+  //   kb = (base * mul + victimPercent * scale) / weight * kbMul
+  //   hitstun = floor(kb * 2.1) + 6
+  const launch  = (m, pct, weight, mul = 1, kbMul = 1) =>
+    (n(m.base) * mul + pct * n(m.scale)) / weight * kbMul;
+  const hitstun = kb => Math.floor(kb * 2.1) + 6;
+
+  // ---------- header ----------
+  const moveCount = F.reduce((a, f) => a + f.moves.length, 0);
+  document.getElementById('sub').textContent =
+    F.length + ' fighters · ' + moveCount + ' moves · exported ' + DATA.generated.slice(0, 10) +
+    ' from ' + DATA.source;
+
+  // ================= CHECKS =================
+  function runChecks() {
+    const out = [];
+    const fail = (rule, subject, detail) => out.push({ rule, subject, detail });
+
+    const seen = {};
+    F.forEach(f => { seen[f.id] = (seen[f.id] || 0) + 1; });
+    Object.keys(seen).filter(k => seen[k] > 1)
+      .forEach(k => fail('duplicate id', k, 'appears ' + seen[k] + ' times'));
+
+    F.forEach(f => {
+      if (!f.series) fail('no series', f.id, 'missing from the SERIES table');
+      if (f.year < 1975 || f.year > 2030) fail('implausible year', f.id, String(f.year));
+
+      const kinds = new Set(f.moves.map(kind));
+      // Most of the cast has `light`; BoukenRed and RyusoulRed have a `combo` chain
+      // instead. Either satisfies "has a ground normal"; neither does not.
+      if (!kinds.has('light') && !kinds.has('combo'))
+        fail('no ground normal', f.id, 'neither a `light` nor a `combo` chain');
+      if (!kinds.has('heavy')) fail('no heavy attack', f.id, 'nothing classified as `heavy`');
+      if (!f.moves.some(m => n(m.dmg) > 0))
+        fail('no damaging move', f.id, f.moves.length + ' moves, none deal damage');
+
+      f.moves.forEach(m => {
+        // `recovery` is a physics move -- dmg/base/scale/ang plus a vy/vx, no st/ac/rc,
+        // and the engine never asks it for frames. A `.proj` sub-object is the same story
+        // from the other end: the frame data lives on the move that fires it.
+        if (n(m.dmg) > 0 && n(m.ac) <= 0 && hasFrames(m) && !isSub(m))
+          fail('damage with no active frames', f.id + '.' + m.key, 'dmg ' + m.dmg + ' but ac ' + n(m.ac));
+        if (n(m.st) < 0 || n(m.rc) < 0)
+          fail('negative frames', f.id + '.' + m.key, 'st ' + n(m.st) + ' rc ' + n(m.rc));
+        if (m.ang !== undefined && (m.ang < -180 || m.ang > 180))
+          fail('angle out of range', f.id + '.' + m.key, String(m.ang));
+        if (n(m.dmg) > 0 && n(m.base) <= 0 && n(m.scale) <= 0)
+          fail('hit that never launches', f.id + '.' + m.key, 'base and scale are both zero');
+      });
+    });
+
+    // Outlier thresholds are set against where the roster actually sits, so they are not
+    // decorative: damage/frame runs a 0.33 median with a 0.54 max (the field spans 1.6x),
+    // weight runs 0.88-1.28 against 1.00. A dropped decimal reads as ~10x.
+    const DPF_RATIO = 3.0, W_LO = 0.7, W_HI = 1.4;
+    const median = a => {
+      const s = a.slice().sort((x, y) => x - y);
+      if (!s.length) return 0;
+      const mid = s.length >> 1;
+      return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+    };
+
+    const hits = [];
+    F.forEach(f => f.moves.forEach(m => { if (n(m.dmg) > 0 && hasFrames(m)) hits.push([f, m]); }));
+    const medDpf = median(hits.map(h => dpf(h[1])));
+    hits.filter(h => dpf(h[1]) > medDpf * DPF_RATIO).forEach(h =>
+      fail('damage/frame outlier', h[0].id + '.' + h[1].key,
+           dpf(h[1]).toFixed(2) + '/frame vs a ' + medDpf.toFixed(2) + ' median'));
+
+    const medW = median(F.map(f => f.weight));
+    F.filter(f => f.weight < medW * W_LO || f.weight > medW * W_HI).forEach(f =>
+      fail('weight outlier', f.id, f.weight + ' vs a ' + medW.toFixed(2) + ' median'));
+
+    return { findings: out, medDpf, medW };
+  }
+
+  (function renderChecks() {
+    const { findings, medDpf, medW } = runChecks();
+    const v = document.getElementById('verdict');
+    v.className = 'verdict ' + (findings.length ? 'fail' : 'pass');
+    v.innerHTML = '<span class="dot"></span><b>' +
+      (findings.length ? findings.length + ' finding' + (findings.length > 1 ? 's' : '')
+                       : 'All checks passed') +
+      '</b><span>' + F.length + ' fighters · ' + moveCount + ' moves · dmg/frame median ' +
+      medDpf.toFixed(2) + ' · weight median ' + medW.toFixed(2) + '</span>';
+
+    const groups = {};
+    findings.forEach(f => (groups[f.rule] = groups[f.rule] || []).push(f));
+    document.getElementById('findings').innerHTML = Object.keys(groups).sort().map(rule => {
+      const g = groups[rule];
+      return '<div class="finding-group"><h3>' + esc(rule) + '<em>' + g.length + '</em></h3><ul>' +
+        g.slice(0, 40).map(f => '<li><b>' + esc(f.subject) + '</b><span>' + esc(f.detail) + '</span></li>').join('') +
+        (g.length > 40 ? '<li><span>… and ' + (g.length - 40) + ' more</span></li>' : '') +
+        '</ul></div>';
+    }).join('');
+  })();
+
+  // ================= ROSTER =================
+  document.getElementById('cards').innerHTML = F.map(f =>
+    '<div class="card" style="--spine:' + esc(f.colour) + '">' +
+      '<h3><span class="swatch" style="background:' + esc(f.colour) + '"></span>' + esc(f.name) + '</h3>' +
+      '<div class="meta">' + esc(f.series) + ' ' + f.year + ' · ' + esc(f.title || f.mechanic) + '</div>' +
+      '<dl>' +
+        '<dt>speed</dt><dd>' + f.speed + '</dd>' +
+        '<dt>weight</dt><dd>' + f.weight + '</dd>' +
+        '<dt>jump</dt><dd>' + f.jump + '</dd>' +
+        '<dt>air jumps</dt><dd>' + f.airJumps + '</dd>' +
+        '<dt>mechanic</dt><dd>' + esc(f.mechanic) + '</dd>' +
+        '<dt>moves</dt><dd>' + f.moves.length + '</dd>' +
+      '</dl></div>').join('');
+
+  // ================= FRAMES =================
+  const frameRows = [];
+  F.forEach(f => f.moves.forEach(m => {
+    if (n(m.dmg) <= 0 || !hasFrames(m)) return;
+    frameRows.push({
+      fighter: f.id, colour: f.colour, move: label(m), kind: kind(m),
+      st: n(m.st), ac: n(m.ac), rc: n(m.rc), tot: total(m), dmg: m.dmg, dpf: dpf(m),
+      ang: n(m.ang), base: n(m.base), scale: n(m.scale)
+    });
+  }));
+
+  const FCOLS = [
+    { k: 'fighter', t: 'Fighter', l: true }, { k: 'move', t: 'Move', l: true },
+    { k: 'kind', t: 'Kind', l: true },
+    { k: 'st', t: 'ST' }, { k: 'ac', t: 'AC' }, { k: 'rc', t: 'RC' }, { k: 'tot', t: 'Total' },
+    { k: 'dmg', t: 'Dmg', d: 1 }, { k: 'dpf', t: 'Dmg/F', d: 2 },
+    { k: 'base', t: 'Base', d: 1 }, { k: 'scale', t: 'Scale', d: 2 }, { k: 'ang', t: 'Angle' }
+  ];
+  let fSort = { k: 'dpf', dir: -1 };
+
+  function fillSelect(el, opts, all) {
+    el.innerHTML = (all ? '<option value="">' + all + '</option>' : '') +
+      opts.map(o => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>').join('');
+  }
+  fillSelect(document.getElementById('f-fighter'), F.map(f => [f.id, f.name]), 'All fighters');
+  fillSelect(document.getElementById('f-kind'),
+    Array.from(new Set(frameRows.map(r => r.kind))).sort().map(k => [k, k]), 'All kinds');
+
+  function renderFrames() {
+    const fi = document.getElementById('f-fighter').value;
+    const ki = document.getElementById('f-kind').value;
+    const q  = document.getElementById('f-search').value.trim().toLowerCase();
+    let rows = frameRows.filter(r =>
+      (!fi || r.fighter === fi) && (!ki || r.kind === ki) &&
+      (!q || r.move.toLowerCase().indexOf(q) >= 0 || r.fighter.indexOf(q) >= 0));
+    rows.sort((a, b) => {
+      const x = a[fSort.k], y = b[fSort.k];
+      return (typeof x === 'string' ? x.localeCompare(y) : x - y) * fSort.dir;
+    });
+
+    document.getElementById('frames-table').innerHTML =
+      '<thead><tr>' + FCOLS.map(c =>
+        '<th class="' + (c.l ? 'l' : '') + '" data-k="' + c.k + '"' +
+        (fSort.k === c.k ? ' aria-sort="' + (fSort.dir < 0 ? 'descending' : 'ascending') + '"' : '') +
+        '>' + c.t + '</th>').join('') + '</tr></thead><tbody>' +
+      rows.map(r => '<tr>' + FCOLS.map(c => {
+        const v = r[c.k];
+        if (c.k === 'fighter')
+          return '<td class="l"><span class="swatch" style="background:' + esc(r.colour) + '"></span>' + esc(v) + '</td>';
+        if (c.k === 'kind') return '<td class="l kind">' + esc(v) + '</td>';
+        if (c.l) return '<td class="l">' + esc(v) + '</td>';
+        return '<td class="num">' + (c.d !== undefined ? v.toFixed(c.d) : v) + '</td>';
+      }).join('') + '</tr>').join('') +
+      '</tbody>';
+
+    if (!rows.length)
+      document.getElementById('frames-table').innerHTML += '<tbody><tr><td class="empty" colspan="12">Nothing matches.</td></tr></tbody>';
+  }
+  document.getElementById('frames-table').addEventListener('click', e => {
+    const th = e.target.closest('th[data-k]'); if (!th) return;
+    const k = th.dataset.k;
+    fSort = { k, dir: fSort.k === k ? -fSort.dir : (k === 'fighter' || k === 'move' || k === 'kind' ? 1 : -1) };
+    renderFrames();
+  });
+  ['f-fighter', 'f-kind', 'f-search'].forEach(id =>
+    document.getElementById(id).addEventListener('input', renderFrames));
+  renderFrames();
+
+  // ================= LAUNCH =================
+  // One move key per attacker, so the chart compares like with like.
+  const MOVE_CHOICES = [
+    ['heavy', 'heavy'], ['light', 'light'], ['crouchatk', 'crouch attack'],
+    ['airs.f', 'forward air'], ['airs.b', 'back air'], ['airs.u', 'up air'], ['airs.d', 'down air']
+  ];
+  fillSelect(document.getElementById('l-victim'), F.map(f => [f.id, f.name]));
+  fillSelect(document.getElementById('l-move'), MOVE_CHOICES);
+  document.getElementById('l-victim').value = 'gozyu';
+
+  const PCTS = [0, 50, 100, 150, 200];
+
+  function launchSet() {
+    const victim = byId[document.getElementById('l-victim').value];
+    const key = document.getElementById('l-move').value;
+    const rows = [];
+    F.forEach(f => {
+      const m = f.moves.find(x => x.key === key);
+      if (!m || n(m.scale) <= 0) return;
+      rows.push({
+        id: f.id, name: f.name, colour: f.colour, move: label(m),
+        base: n(m.base), scale: n(m.scale), ang: n(m.ang), dmg: n(m.dmg),
+        at: PCTS.map(p => launch(m, p, victim.weight)),
+        top: launch(m, 200, victim.weight)
+      });
+    });
+    rows.sort((a, b) => b.top - a.top);
+    return { victim, key, rows };
+  }
+
+  function renderLaunch() {
+    const { victim, rows } = launchSet();
+    const moveName = document.getElementById('l-move').selectedOptions[0].textContent;
+
+    document.getElementById('l-caption').innerHTML =
+      'Every fighter\'s <b>' + esc(moveName) + '</b> against <b>' + esc(victim.name) +
+      '</b> (weight ' + victim.weight + '). Higher is further. The two hardest and two softest are ' +
+      'named; every other fighter is the hairline behind them — so how tightly the cast is tuned on ' +
+      'this move is the width of the band, not the gap between the four.';
+
+    // --- table ---
+    document.getElementById('launch-table').innerHTML =
+      '<thead><tr><th class="l">Attacker</th><th class="l">Move</th>' +
+      PCTS.map(p => '<th>' + p + '%</th>').join('') +
+      '<th>Angle</th><th>Hitstun @200%</th></tr></thead><tbody>' +
+      rows.map(r => '<tr>' +
+        '<td class="l"><span class="swatch" style="background:' + esc(r.colour) + '"></span>' + esc(r.id) + '</td>' +
+        '<td class="l">' + esc(r.move) + '</td>' +
+        r.at.map(v => '<td class="num">' + v.toFixed(2) + '</td>').join('') +
+        '<td class="num">' + r.ang + '°</td>' +
+        '<td class="num">' + hitstun(r.top) + 'f</td>' +
+      '</tr>').join('') + '</tbody>';
+
+    // --- chart: the whole field in context, the two hardest and two softest named ---
+    // Picked by distinct VALUE, not by rank: several fighters share exact frame data, and
+    // ranks 24 and 25 being identical would draw one line under another and lose a colour.
+    const distinct = [];
+    rows.forEach(r => { if (!distinct.some(d => Math.abs(d.top - r.top) < 1e-9)) distinct.push(r); });
+    const pick = distinct.length <= 4 ? distinct
+      : [distinct[0], distinct[1], distinct[distinct.length - 2], distinct[distinct.length - 1]];
+    drawChart(rows, pick, victim);
+
+    document.getElementById('l-legend').innerHTML =
+      pick.map((r, i) => '<span><i style="background:' + SERIES_COLS[i] + '"></i>' + esc(r.name) + '</span>').join('') +
+      (rows.length > 4 ? '<span style="color:var(--muted)"><i style="background:var(--context)"></i>' +
+        'the other ' + (rows.length - 4) + '</span>' : '');
+  }
+
+  const W = 900, H = 340, M = { t: 14, r: 96, b: 44, l: 56 };
+  const PW = W - M.l - M.r, PH = H - M.t - M.b;
+
+  function drawChart(all, series, victim) {
+    const svg = document.getElementById('l-chart');
+    const maxY = Math.max(...all.map(s => s.top));
+    const yTop = Math.ceil(maxY / 5) * 5;
+    const X = p => M.l + (p / 200) * PW;
+    const Y = v => M.t + PH - (v / yTop) * PH;
+
+    let g = '';
+    // gridlines + y ticks
+    for (let i = 0; i <= 5; i++) {
+      const v = yTop * i / 5, y = Y(v);
+      g += '<line class="gridline" x1="' + M.l + '" y1="' + y + '" x2="' + (M.l + PW) + '" y2="' + y + '"/>';
+      g += '<text class="tick" x="' + (M.l - 10) + '" y="' + (y + 4) + '" text-anchor="end">' + v.toFixed(0) + '</text>';
+    }
+    // x axis
+    g += '<line class="axisline" x1="' + M.l + '" y1="' + (M.t + PH) + '" x2="' + (M.l + PW) + '" y2="' + (M.t + PH) + '"/>';
+    [0, 50, 100, 150, 200].forEach(p => {
+      g += '<text class="tick" x="' + X(p) + '" y="' + (M.t + PH + 20) + '" text-anchor="middle">' + p + '%</text>';
+    });
+    g += '<text class="axis-title" x="' + (M.l + PW / 2) + '" y="' + (H - 4) + '" text-anchor="middle">victim damage</text>';
+    g += '<text class="axis-title" x="' + M.l + '" y="' + (M.t - 2) + '" text-anchor="start">launch speed (px/frame)</text>';
+
+    // Lines are straight -- kb is linear in victim percent -- so two points is the line.
+    // The whole field goes down first as hairlines: without it, four near-identical
+    // highlighted lines look like the roster is tightly balanced when they are only the
+    // extremes of a spread you cannot see.
+    const named = new Set(series.map(s => s.id));
+    all.filter(s => !named.has(s.id)).forEach(s => {
+      g += '<line x1="' + X(0) + '" y1="' + Y(s.at[0]) + '" x2="' + X(200) + '" y2="' + Y(s.top) +
+           '" stroke="var(--context)" stroke-width="1"/>';
+    });
+
+    // Direct labels, pushed apart so the extremes do not overprint each other.
+    const lab = series.map((s, i) => ({ s, i, y: Y(s.top) })).sort((a, b) => a.y - b.y);
+    const GAP = 14;
+    for (let i = 1; i < lab.length; i++)
+      if (lab[i].y - lab[i - 1].y < GAP) lab[i].y = lab[i - 1].y + GAP;
+    const overflow = lab.length && lab[lab.length - 1].y - (M.t + PH);
+    if (overflow > 0) lab.forEach(l => { l.y -= overflow; });
+
+    series.forEach((s, i) => {
+      const c = SERIES_COLS[i];
+      const x2 = X(200), y2 = Y(s.top);
+      g += '<line x1="' + X(0) + '" y1="' + Y(s.at[0]) + '" x2="' + x2 + '" y2="' + y2 +
+           '" stroke="' + c + '" stroke-width="2" stroke-linecap="round"/>';
+      g += '<circle cx="' + x2 + '" cy="' + y2 + '" r="4" fill="' + c + '" stroke="var(--surface)" stroke-width="2"/>';
+    });
+    lab.forEach(l => {
+      const c = SERIES_COLS[l.i], x2 = X(200), y2 = Y(l.s.top);
+      // a leader line when the label had to move off its own end point
+      if (Math.abs(l.y - y2) > 2)
+        g += '<line x1="' + (x2 + 4) + '" y1="' + y2 + '" x2="' + (x2 + 9) + '" y2="' + l.y +
+             '" stroke="' + c + '" stroke-width="1" opacity=".6"/>';
+      g += '<text class="dlabel" x="' + (x2 + 12) + '" y="' + (l.y + 4) + '" fill="' + c + '">' +
+           esc(l.s.id) + '</text>';
+    });
+
+    g += '<line class="crosshair" id="l-cross" y1="' + M.t + '" y2="' + (M.t + PH) + '"/>';
+    g += '<rect id="l-hit" x="' + M.l + '" y="' + M.t + '" width="' + PW + '" height="' + PH + '" fill="transparent"/>';
+    svg.innerHTML = g;
+
+    const tip = document.getElementById('l-tip'), cross = document.getElementById('l-cross');
+    const box = svg.parentElement;
+    svg.onmouseleave = () => { tip.style.opacity = 0; cross.style.opacity = 0; };
+    svg.onmousemove = ev => {
+      const r = svg.getBoundingClientRect();
+      const sx = (ev.clientX - r.left) / r.width * W;
+      if (sx < M.l || sx > M.l + PW) { tip.style.opacity = 0; cross.style.opacity = 0; return; }
+      const pct = Math.max(0, Math.min(200, Math.round((sx - M.l) / PW * 200)));
+      cross.setAttribute('x1', X(pct)); cross.setAttribute('x2', X(pct));
+      cross.style.opacity = 1;
+      tip.innerHTML = '<h4>at ' + pct + '% damage</h4>' + series.map((s, i) => {
+        const kb = launch(s, pct, victim.weight);
+        return '<div><span><i style="background:' + SERIES_COLS[i] + '"></i>' + esc(s.id) + '</span>' +
+               '<b>' + kb.toFixed(2) + '</b></div>';
+      }).join('');
+      tip.style.opacity = 1;
+      const px = (ev.clientX - box.getBoundingClientRect().left);
+      tip.style.left = Math.min(px + 16, box.clientWidth - 175) + 'px';
+      tip.style.top = (ev.clientY - box.getBoundingClientRect().top - 10) + 'px';
+    };
+  }
+
+  document.getElementById('l-victim').addEventListener('change', renderLaunch);
+  document.getElementById('l-move').addEventListener('change', renderLaunch);
+  renderLaunch();
+
+  // ================= ERAS =================
+  (function () {
+    const dec = {};
+    F.forEach(f => { const d = Math.floor(f.year / 10) * 10; (dec[d] = dec[d] || []).push(f); });
+    document.getElementById('era-out').innerHTML = Object.keys(dec).sort().map(d => {
+      const g = dec[d].slice().sort((a, b) => a.year - b.year);
+      return '<h2>' + d + 's — ' + g.length + ' fighters</h2><div class="scroll" style="margin-bottom:26px"><table>' +
+        '<thead><tr><th class="l">Year</th><th class="l">Fighter</th><th class="l">Series</th>' +
+        '<th class="l">Mechanic</th><th>Speed</th><th>Weight</th><th>Moves</th></tr></thead><tbody>' +
+        g.map(f => '<tr><td class="l num">' + f.year + '</td>' +
+          '<td class="l"><span class="swatch" style="background:' + esc(f.colour) + '"></span>' + esc(f.name) + '</td>' +
+          '<td class="l">' + esc(f.series) + '</td><td class="l kind">' + esc(f.mechanic) + '</td>' +
+          '<td class="num">' + f.speed + '</td><td class="num">' + f.weight + '</td>' +
+          '<td class="num">' + f.moves.length + '</td></tr>').join('') +
+        '</tbody></table></div>';
+    }).join('');
+  })();
+
+  // ================= TABS =================
+  document.getElementById('tabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]'); if (!b) return;
+    document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+  });
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  }
+})();
+</script>
+</body>
+</html>

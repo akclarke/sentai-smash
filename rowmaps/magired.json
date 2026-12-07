@@ -1,0 +1,40 @@
+{
+ "_source": "refsheets/magired_v1.png (1024x1536). 37px column-number header, 96px row-label column, 12 labelled bands of unequal height. Figures are NOT on a common column pitch.",
+ "_indexing": "[band, figure] -- band is the sheet's printed ROW number; figure is the left-to-right index of that band's figures as cut by slice_magired.py, NOT the printed column number.",
+ "fps": {
+  "idle": 6, "walk": 10, "run": 12,
+  "jumpstart": 14, "jump": 8, "jumpapex": 8, "jumpfall": 10, "landing": 16,
+  "light1": 14, "light2": 14, "light3": 14, "attack": 14, "crouchatk": 13, "heavy": 13,
+  "nair": 12, "fair": 12, "bair": 12, "uair": 10, "dair": 10,
+  "block": 6, "hurt": 10, "hurtheavy": 10,
+  "castneutral": 12, "castside": 12, "phoenixrise": 13, "castdown": 11
+ },
+ "anims": {
+  "idle":        [[0,0],[0,1],[0,2],[0,3],[0,4],[0,5]],
+  "walk":        [[0,6],[0,7],[0,8]],
+  "run":         [[0,9],[0,10],[0,11],[0,12],[0,13]],
+  "jumpstart":   [[1,1],[1,2],[1,3]],
+  "jump":        [[1,4],[1,5]],
+  "jumpapex":    [[1,5]],
+  "jumpfall":    [[1,6],[1,7]],
+  "landing":     [[1,8],[1,9],[1,10]],
+  "light1":      [[2,0]],
+  "light2":      [[2,1]],
+  "light3":      [[2,3],[2,4]],
+  "attack":      [[2,2]],
+  "crouchatk":   [[2,6],[2,7]],
+  "heavy":       [[3,0],[3,1],[3,2]],
+  "nair":        [[4,0]],
+  "fair":        [[4,1]],
+  "bair":        [[4,2]],
+  "uair":        [[4,3]],
+  "dair":        [[4,4]],
+  "block":       [[5,1],[5,0]],
+  "hurt":        [[5,2],[5,3],[5,4]],
+  "hurtheavy":   [[5,5],[5,6],[5,7]],
+  "castneutral": [[6,0],[6,1],[6,2],[6,3],[6,4]],
+  "castside":    [[7,0],[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]],
+  "phoenixrise": [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5]],
+  "castdown":    [[9,0],[9,1],[9,2],[9,3]]
+ }
+}

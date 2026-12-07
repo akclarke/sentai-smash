@@ -1,0 +1,680 @@
+{
+  "_source": "fivered v1-3.png (851x1847, 27 rows, gutter x0..82, header y0..24)",
+  "_indexing": "[row, figure] -- figure is the Nth content cluster in that row, NOT a fixed grid column. Every index below was checked against the contact sheet from `python slice_fivered.py <sheet> --dump out/`; re-check after any change to the segmentation constants in slice_fivered.py.",
+  "_rows": {
+    "0": "idle & movement (14 figures)",
+    "1": "jumping (9)",
+    "2": "defence & damage (10)",
+    "3": "ground normals, jabs & dash (9)",
+    "4": "tilts & sweep (4)",
+    "5": "neutral heavy EARTH CANNON (6): Gaku 0, the five-sibling assembly 1, aim poses 2-3, the cannon prop 4, the beam 5. 1 and 4 are OBJECTS, not poses -- putting either in the anim replaces the fighter.",
+    "6": "side heavy V-SWORD SPARK LUNGE (6)",
+    "7": "up heavy ATOMIC ARC UPPERCUT (4)",
+    "8": "down heavy TECTOR GROUND SLAM (4: 3 poses + the fire wave)",
+    "9": "n-air ATOMIC SPIN (7)",
+    "10": "f-air SHUTTLER SLICE (5: 3 poses, then the X-slash and the streak)",
+    "11": "b-air BOOSTER KICK (6)",
+    "12": "u-air RISING VECTOR (9)",
+    "13": "d-air FIVE SPIKE (8)",
+    "14": "neutral special FIVE BLASTER (9): firing poses 0-5 (the bolt is drawn INTO 2/3/4/7, not separate), the language kanji 6, the music note ring + a stray bolt 8",
+    "15": "side special JUDO ASSIST (7): Gaku 0/2/3/5, Ken 1 and 6, the pair grappling 4",
+    "16": "side special POWER CUTTER (7): ALL SEVEN are Fumiya -- no Gaku in this row at all",
+    "17": "side special MELODY TACT (4): Gaku 0/2/3, Remi 1",
+    "18": "side special CUTIE CIRCLE (9): Gaku 0/2/3/4, Kazumi 1, the +-x/ symbols 5-8",
+    "19": "up special STEP-SPRING VAULT (8): Ken standing 0, Ken CROUCHED 1 (the springboard -> frblueplat), Gaku 2/3/5/6, spiral fx 4/7",
+    "20": "up specials, booster leaps & alt modes (5)",
+    "21": "down special VECTOR COUNTER (5)",
+    "22": "down special MIRROR REFLECT (6: only 0 and 5 are FiveRed -- 1 is the icosahedron, 2 the P.E. runner icon, 3/4 the mirror + beam)",
+    "23": "down special IRON WALL (5): Gaku in the FIVE TECTOR gold armour -- his own power-up, not FiveBlue. An earlier note here called it FiveBlue; that was wrong.",
+    "24": "down special LANG & MUSIC PARRIES (7) -- v2, unused by the v1 kit",
+    "25": "HUD & icon overlays (10)",
+    "26": "teammate portraits (5): FiveBlue 0, FiveBlack 1, FivePink 2, FiveYellow 3, Arthur G6 4 -- cameo assist art"
+  },
+  "_redistribution": "The sheet draws four directional heavies (rows 5-8) but the engine has one flat `heavy` slot. Row 5 is the heavy; row 6 becomes the Science side special; row 7 becomes combo stage 3; row 8 becomes the crouch attack (its def carries anim:'tectorslam', so there is no separate `crouchatk` anim). Row 4's tilts & sweep are the only figures on the sheet with no home -- `dashatk` takes row 3's real dash-attack frames instead, and nothing calls it yet.",
+  "fps": {
+    "idle": 6,
+    "walk": 10,
+    "run": 12,
+    "jumpstart": 14,
+    "jump": 8,
+    "jumpapex": 8,
+    "jumpfall": 10,
+    "landing": 16,
+    "light1": 14,
+    "light2": 14,
+    "atomicarc": 13,
+    "crouchatk": 13,
+    "tectorslam": 12,
+    "dashatk": 13,
+    "earthcannon": 11,
+    "atomicspin": 12,
+    "shuttler": 12,
+    "boosterkick": 12,
+    "risingvector": 10,
+    "fivespike": 10,
+    "blaster": 12,
+    "vsword": 13,
+    "judoassist": 12,
+    "powercutter": 12,
+    "cutiecircle": 12,
+    "melodytact": 12,
+    "stepspring": 13,
+    "vectorcounter": 12,
+    "mirrorreflect": 11,
+    "ironwall": 9,
+    "block": 6,
+    "stance": 6,
+    "hurt": 10,
+    "hurtheavy": 10
+  },
+  "anims": {
+    "idle": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "walk": [
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "run": [
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        13
+      ]
+    ],
+    "jumpstart": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "jump": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "jumpapex": [
+      [
+        1,
+        4
+      ]
+    ],
+    "jumpfall": [
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "landing": [
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        8
+      ]
+    ],
+    "block": [
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "stance": [
+      [
+        2,
+        0
+      ]
+    ],
+    "hurt": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "hurtheavy": [
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ]
+    ],
+    "light1": [
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "light2": [
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "dashatk": [
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "earthcannon": [
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    "vsword": [
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    "atomicarc": [
+      [
+        7,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        3
+      ]
+    ],
+    "tectorslam": [
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        8,
+        2
+      ]
+    ],
+    "atomicspin": [
+      [
+        9,
+        0
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        9,
+        4
+      ]
+    ],
+    "shuttler": [
+      [
+        10,
+        0
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        10,
+        2
+      ]
+    ],
+    "boosterkick": [
+      [
+        11,
+        0
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        11,
+        4
+      ]
+    ],
+    "risingvector": [
+      [
+        12,
+        0
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        12,
+        3
+      ]
+    ],
+    "fivespike": [
+      [
+        13,
+        0
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        13,
+        4
+      ]
+    ],
+    "blaster": [
+      [
+        14,
+        0
+      ],
+      [
+        14,
+        1
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        14,
+        3
+      ]
+    ],
+    "judoassist": [
+      [
+        15,
+        0
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        15,
+        3
+      ],
+      [
+        15,
+        5
+      ]
+    ],
+    "powercutter": [
+      [
+        14,
+        0
+      ],
+      [
+        14,
+        1
+      ],
+      [
+        14,
+        5
+      ]
+    ],
+    "melodytact": [
+      [
+        17,
+        0
+      ],
+      [
+        17,
+        2
+      ],
+      [
+        17,
+        3
+      ]
+    ],
+    "cutiecircle": [
+      [
+        18,
+        0
+      ],
+      [
+        18,
+        2
+      ],
+      [
+        18,
+        3
+      ],
+      [
+        18,
+        4
+      ]
+    ],
+    "stepspring": [
+      [
+        19,
+        2
+      ],
+      [
+        19,
+        3
+      ],
+      [
+        19,
+        5
+      ],
+      [
+        19,
+        6
+      ]
+    ],
+    "vectorcounter": [
+      [
+        21,
+        0
+      ],
+      [
+        21,
+        1
+      ],
+      [
+        21,
+        2
+      ]
+    ],
+    "mirrorreflect": [
+      [
+        22,
+        0
+      ],
+      [
+        22,
+        5
+      ]
+    ],
+    "ironwall": [
+      [
+        23,
+        0
+      ],
+      [
+        23,
+        1
+      ],
+      [
+        23,
+        2
+      ],
+      [
+        23,
+        3
+      ]
+    ]
+  },
+  "fx": {
+    "frcannonbeam": [
+      5,
+      5
+    ],
+    "frswordarc": [
+      6,
+      5
+    ],
+    "frtectorfire": [
+      8,
+      3
+    ],
+    "frkanji": [
+      14,
+      6
+    ],
+    "frcircle": [
+      18,
+      5
+    ],
+    "frsci": [
+      25,
+      0
+    ],
+    "frmath": [
+      25,
+      1
+    ],
+    "frpe": [
+      25,
+      2
+    ],
+    "frlang": [
+      25,
+      3
+    ],
+    "frmus": [
+      25,
+      4
+    ],
+    "frcannon": [
+      5,
+      4
+    ],
+    "frassembly": [
+      5,
+      1
+    ],
+    "frblue": [
+      26,
+      0
+    ],
+    "frblack": [
+      26,
+      1
+    ],
+    "frpink": [
+      26,
+      2
+    ],
+    "fryellow": [
+      26,
+      3
+    ],
+    "frg6": [
+      26,
+      4
+    ],
+    "frblueact": [
+      15,
+      1
+    ],
+    "frblackact": [
+      16,
+      0
+    ],
+    "frblackact2": [
+      16,
+      2
+    ],
+    "fryellowact": [
+      17,
+      1
+    ],
+    "frpinkact": [
+      18,
+      1
+    ],
+    "frblueplat": [
+      19,
+      1
+    ]
+  },
+  "fxcuts": {
+    "frshot": {
+      "from": [
+        14,
+        3
+      ],
+      "x": [
+        0.56,
+        1.0
+      ]
+    },
+    "frnote": {
+      "from": [
+        14,
+        8
+      ],
+      "x": [
+        0.0,
+        0.71
+      ]
+    }
+  },
+  "_fxcuts": "Row 14 draws no standalone blaster bolt -- every shot is attached to a firing pose and joined through the gun barrel, so connected components cannot split it and taking a whole cell fires a picture of FiveRed. These windows were measured off the column profile, not guessed.",
+  "_siblings": "A sibling's side/up special row draws BOTH of them. The fighter anim must take Gaku's frames only -- the sibling belongs in CAMEOS, or the move renders as the player character turning into his brother."
+}

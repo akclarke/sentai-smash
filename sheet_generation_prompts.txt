@@ -1,0 +1,115 @@
+# SENTAI SMASH — Sprite Sheet Generation Prompts (for ChatGPT image generation)
+
+These prompts produce sheets in the ONE format our slicer handles deterministically
+(the format GekiViolet's sheet used — it sliced clean on the first pass). Attach the
+character's reference photo to the chat before sending the prompt.
+
+─────────────────────────────────────────────────────────────────────────────
+PROMPT 1 — SHINKENRED (attach the ShinkenRed suit photo)
+─────────────────────────────────────────────────────────────────────────────
+
+Create a 1254×1254 pixel-art sprite sheet for a Super Sentai fighting game character,
+in retro 16-bit game style.
+
+CHARACTER LIKENESS — MOST IMPORTANT REQUIREMENT:
+The character must be UNMISTAKABLY ShinkenRed (Takeru Shiba) from Samurai Sentai
+Shinkenger, matching the attached reference photo in every frame: the red samurai
+suit with the black cross-belt and buckle, the white gloves and boots with red
+trim, the gold kanji 火 (fire) emblem on the helmet forehead, the black visor in
+the rounded-rectangle samurai shape, and the Shinkenmaru katana with its black
+disc guard. Same proportions, same colors sampled from the photo, in every single
+cell. If a frame could be mistaken for a generic red ranger, it is wrong.
+
+STRICT LAYOUT FORMAT (the game's slicer depends on this exactly):
+- Canvas 1254×1254, background PURE BLACK (#000000) everywhere.
+- 16 COLUMNS of equal cells, ~65px column pitch, columns numbered 0–15 in a thin
+  header at the very top only.
+- Content organized in HORIZONTAL ROWS (~70px row pitch), one animation per row,
+  separated by thin black gaps.
+- Row labels ONLY in a left margin column (~125px wide). NEVER put any text,
+  numbers, labels, or captions inside the cell area itself.
+- ONE figure per cell, never two. Clear empty gaps between neighboring figures —
+  figures must never touch or overlap across cells.
+- Consistent floor baseline within each row: feet at the same height in every cell.
+- Consistent figure scale across the whole sheet (~48–55px tall standing).
+- Strike arcs, flame trails, and energy effects go in their OWN separate cells at
+  the END of their row — never overlapping or touching a figure cell. The figures
+  themselves stay clean poses.
+- No lying-down poses inside the hurt row (stagger and tumble only). No partial
+  or fragmented figures anywhere. Double-check every row for corrupted or
+  duplicated cells before finishing.
+
+ROWS (top to bottom), each fitting in 16 cells:
+0.  IDLE & MOVEMENT — idle stance ×6 (cells 0–5), walk cycle ×4 (8–11), run cycle ×4 (12–15)
+1.  JUMPING — jump squat ×3, rising ×2, apex ×2, falling ×3, landing ×3
+2.  AERIAL ATTACKS — nair horizontal slash ×2, fair overhead cleave ×2, uair skyward
+    stab ×2, bair reverse spin kick ×2, dair diving sword plunge ×2, then their
+    fire-arc effect cells at the end (each arc in its own cell)
+3.  GROUND ATTACKS — jab slash ×2, second slash ×2, fire-thrust finisher ×2,
+    low sweep kick ×2, forward-tilt overhead chop ×2, then flame-arc effect cells
+4.  BLOCK & HURT — guard pose ×2, stagger ×3, tumble ×3 (no lying pose)
+5.  UP SPECIAL "KAEN NO MAI" — rising spinning slash ×5 figures, then the fire
+    spiral effect ×3 in separate cells
+6.  NEUTRAL SPECIAL "FIRE BLAST" — ShodoPhone kanji-drawing pose ×3, then the 火
+    fireball projectile ×4 growing left to right in separate cells
+7.  SIDE SPECIAL "REKKA DAIZANTOU" — drawing the giant blade ×2, massive
+    horizontal slash pose ×2, then the long flame-slash effect ×3 in separate cells
+8.  DOWN SPECIAL "SPINNING SHEATH" — 360° spin ×3 figures, then ring-slash
+    effect ×2 in separate cells
+9.  MOJIKARA KANJI (effect cells only, no figures) — glowing kanji glyphs, one per
+    cell with black around each: 火 red, 雷 yellow, 心 pink, 武 blue
+
+─────────────────────────────────────────────────────────────────────────────
+PROMPT 2 — HURRICANERED (attach the HurricaneRed suit photo)
+─────────────────────────────────────────────────────────────────────────────
+
+Create a 1254×1254 pixel-art sprite sheet for a Super Sentai fighting game character,
+in retro 16-bit game style.
+
+CHARACTER LIKENESS — MOST IMPORTANT REQUIREMENT:
+The character must be UNMISTAKABLY HurricaneRed (Yousuke Shiina) from Ninpuu
+Sentai Hurricaneger, matching the attached reference photo in every frame: the
+red ninja suit with the white armored chest piece and shoulder guards, the gold
+trim, the silver-gray angular visor in the swept-back ninja shape, the cyclone
+emblem on the chest, and the Dry Gun sidearm where a weapon appears. Same
+proportions, same colors sampled from the photo, in every single cell. If a frame
+could be mistaken for a generic red ranger, it is wrong.
+
+STRICT LAYOUT FORMAT — identical rules to the block above, repeated so nothing is
+lost: 1254×1254 canvas, PURE BLACK background, 16 equal columns (~65px pitch),
+horizontal rows (~70px pitch) with thin black gaps, row labels only in a ~125px
+left margin, NO text inside cells, ONE figure per cell with clear gaps, consistent
+baseline and scale (~48–55px standing), all energy/effect art in separate cells at
+row ends, no lying hurt poses, no fragments, no duplicated figures.
+
+ROWS (top to bottom):
+0.  IDLE & MOVEMENT — idle ×4, ninja-run cycle ×6 (low leaning strides), dash
+    burst ×2
+1.  JUMPING — jump squat ×2, rising ×2, apex ×2, falling ×2, landing ×2
+2.  AERIAL ATTACKS — air punch ×2, air spin kick ×2, rising uppercut ×2, somersault
+    Dry-Gun slash ×2 (this one spikes downward), then speed-line effects in
+    separate cells
+3.  GROUND ATTACKS — jab ×2, straight ×2, high kick ×2, low slide ×2, Dry Gun
+    overhead slam ×2
+4.  BLOCK & HURT — guard pose ×2, stagger ×3, tumble ×3 (no lying pose)
+5.  KAWARIMI COUNTER — counter stance with small wind vortex ×2, vanish blur ×1,
+    reappear strike ×2, then in separate cells: the substitution log intact ×1,
+    log exploding ×1, leaf burst ×1
+6.  SPECIALS — Dry Gun firing pose ×3, Hurricane Ball throwing pose ×3, rising
+    cyclone spin ×3
+7.  PROJECTILES & EFFECTS (effect cells only, no figures) — Dry Gun fireball ×3
+    growing, Hurricane Ball red spiral ×3 growing, giant tornado ×1, green wind
+    swirl ×1
+
+─────────────────────────────────────────────────────────────────────────────
+CONSTRAINTS CHECKLIST (paste as a follow-up if the first result breaks rules)
+─────────────────────────────────────────────────────────────────────────────
+- Background pure black in every cell — no gray tiles, no frame boxes, no borders
+  drawn around cells
+- No text, numbers, watermarks, or captions anywhere inside the cell area
+- One figure per cell; visible black gap between all neighboring figures
+- Feet on the same baseline across each row
+- Effects never overlap figures — separate cells only
+- Character identical to the attached photo in every frame: helmet emblem, visor
+  shape, chest details, trim colors
+- No half-figures, no cropped figures, no duplicated or corrupted cells

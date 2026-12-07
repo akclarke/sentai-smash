@@ -1,0 +1,42 @@
+{
+ "_comment": "GekiViolet from 'gekiviolet v2.png'. Slice with --row-gap 2 --row-minrun 18 --row-on 4: at the defaults, row 7 (FERAL RUSH) and row 8 (WOLF SPIRIT ASCENT) band as ONE row and every cell comes out 150px tall holding two stacked poses.",
+ "_specials": "Unlike Mega and Time, GekiViolet already had a full modern kit, and the engine asks for ascent / feralrush / finisher / howlfire / packcast by name -- any of them missing falls back to idle at runtime. They map to the sheet's own labelled special rows: 6 BEAST HOWL CANNON, 7 SIDE FERAL RUSH, 8 UP WOLF SPIRIT ASCENT, 9 DOWN WOLF PACK ASSAULT. 'finisher' is his heavy and 4th combo link (both carry anim:'finisher'), so it comes off row 3 HEAVY. Only the body columns are taken -- the wolf heads, spirit spirals and pack wolves in the high columns already exist as fx sprites (howl, pack, wolf, uhowl).",
+ "_skipped": "Row 5 c11 holds two figures (the slicer's box swallowed its neighbour) and is left out of hurtheavy. Row 10 (BEAST DRIVE aura tiers) is unmapped: the drive aura is drawn procedurally by drawMechAura, not played as an animation. This sheet also drops loose claw-arc cells BETWEEN its poses, so the mapped runs are not contiguous -- [2,6] [2,9] [3,1] [3,3] [9,2] [9,5] are detached effects, not frames, and including them made the fighter vanish for a frame mid-swing.",
+ "anims": {
+  "idle":      [[0,0],[0,1],[0,2],[0,3],[0,4],[0,5]],
+  "walk":      [[0,6],[0,7],[0,8],[0,9]],
+  "run":       [[0,10],[0,11],[0,12],[0,13],[0,14],[0,15]],
+  "jumpstart": [[1,0],[1,1],[1,2]],
+  "jump":      [[1,3],[1,4]],
+  "jumpapex":  [[1,5],[1,6]],
+  "jumpfall":  [[1,7],[1,8]],
+  "landing":   [[1,10],[1,11],[1,12]],
+  "light1":    [[2,0],[2,1]],
+  "light2":    [[2,2],[2,3]],
+  "light3":    [[2,4],[2,5]],
+  "attack":    [[2,7],[2,8]],
+  "crouchatk": [[2,10],[2,11],[2,12]],
+  "heavy":     [[3,0],[3,2],[3,4],[3,5],[3,6]],
+  "finisher":  [[3,0],[3,2],[3,4],[3,5],[3,6]],
+  "nair":      [[4,0],[4,1]],
+  "fair":      [[4,2],[4,3]],
+  "bair":      [[4,5]],
+  "uair":      [[4,7],[4,8]],
+  "dair":      [[4,9],[4,10]],
+  "block":     [[5,0],[5,1]],
+  "hurt":      [[5,2],[5,3],[5,4]],
+  "hurtheavy": [[5,5],[5,6],[5,7]],
+  "howlfire":  [[6,0],[6,1],[6,2],[6,3],[6,4],[6,5],[6,6]],
+  "feralrush": [[7,0],[7,1],[7,2],[7,3],[7,4],[7,5],[7,6],[7,7]],
+  "pounce":    [[7,1],[7,3]],
+  "ascent":    [[8,0],[8,1],[8,2],[8,3],[8,4],[8,6]],
+  "packcast":  [[9,0],[9,1],[9,3],[9,4]]
+ },
+ "fps": {
+  "idle": 6, "walk": 9, "run": 12, "jumpstart": 12, "jump": 10, "jumpapex": 8,
+  "jumpfall": 8, "landing": 12, "light1": 14, "light2": 14, "light3": 14,
+  "attack": 13, "crouchatk": 12, "heavy": 11, "finisher": 11, "nair": 12, "fair": 12,
+  "bair": 12, "uair": 12, "dair": 12, "block": 6, "hurt": 7, "hurtheavy": 7,
+  "howlfire": 12, "feralrush": 16, "pounce": 10, "ascent": 14, "packcast": 10
+ }
+}

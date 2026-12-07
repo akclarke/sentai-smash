@@ -1,0 +1,129 @@
+{
+ "_source": "zenkaiser -2.png (948x1659, 27 uneven ruled rows, label gutter x0..99, numbered header y0..32). Sliced by slice_zenkaiser.py.",
+ "_indexing": "[row, figure] -- figure is the Nth content cluster in that row, NOT a grid column. Read off `python slice_zenkaiser.py --probe --dump _zenfigs/`; re-check the whole file after any change to GAP_ROW / PITCH_ROW / MINW in the slicer.",
+ "_rowlabels": "The sheet's own ROW captions are off by one from its art in two places, and the row map follows the ART. The band captioned MAGINE GEAR SPECIALS (row 14 here) draws the BLUE Vroon gear normals -- heavy engine housings, concrete rubble underfoot -- and there is no separate Vroon-normals band, so row 14 is wired as Vroon's normals. Magine's specials come off row 13, which carries both her cast poses and the star-sigil and smoke-puff FX the two moves need.",
+ "_skipped": "R1 f4 (14x27), R13 f6 (11x17), R18 f5/f8, R19 f2, R23 f9/f11/f12/f13 and R21's trailing fragment are prop crumbs and ground rule-lines a neighbouring pose leaves behind, not poses. They are deliberately unreferenced -- roster_test.js rejects any atlas frame under 12x14.",
+ "_fx": "Rows 24-26 are projectile, buckle and HUD strips, not poses. They ship as fx sprites through extract_zenkaiser_fx.py, not as atlas animations.",
+
+ "anims": {
+  "idle":      [[0,0],[0,1],[0,2],[0,3],[0,4],[0,5]],
+  "walk":      [[0,6],[0,7],[0,8],[0,9],[0,10]],
+  "run":       [[1,0],[1,1],[1,2],[1,3],[1,5]],
+  "jumpstart": [[1,6]],
+  "jump":      [[1,7]],
+  "jumpapex":  [[1,8]],
+  "jumpfall":  [[1,9]],
+  "landing":   [[1,10]],
+
+  "light1":    [[2,1],[2,2]],
+  "light2":    [[2,3],[2,4]],
+  "light3":    [[2,5],[2,6]],
+  "attack":    [[2,6],[2,7]],
+  "crouchatk": [[2,8],[2,9]],
+  "heavy":     [[3,0],[3,1],[3,2]],
+  "dashatk":   [[3,4]],
+  "uptilt":    [[3,5],[3,6],[3,7]],
+
+  "nair":      [[4,0],[4,1]],
+  "fair":      [[4,2],[4,3]],
+  "bair":      [[4,7],[4,6]],
+  "uair":      [[4,5]],
+  "dair":      [[4,4]],
+
+  "block":     [[5,1]],
+  "stance":    [[5,0]],
+  "hurt":      [[5,2],[5,3],[5,4]],
+  "hurtheavy": [[5,4],[5,5],[5,6]],
+  "downed":    [[5,7],[5,8]],
+  "getup":     [[5,9],[5,10]],
+  "taunt":     [[5,10]],
+  "victory":   [[0,10],[8,0]],
+
+  "geartlinger": [[6,0],[6,1],[6,0],[6,1]],
+  "crank":       [[6,4],[6,5],[6,7]],
+  "vault":       [[7,0],[7,1],[7,2]],
+  "secchan":     [[7,3],[7,4],[7,4],[7,3]],
+
+  "gearswap":    [[8,0],[8,6]],
+  "gearjuran":   [[8,1]],
+  "geargaon":    [[8,2]],
+  "gearmagine":  [[8,3],[8,4]],
+  "gearvroon":   [[8,5]],
+
+  "juranjab":    [[9,1],[9,2]],
+  "juranheavy":  [[9,4],[9,6],[9,7]],
+  "juransword":  [[10,0],[10,1]],
+  "juranshield": [[10,3],[10,4],[10,6]],
+
+  "gaonjab":     [[11,1],[11,2]],
+  "gaonheavy":   [[11,3],[11,6],[11,7]],
+  "gaonclaw":    [[12,0],[12,1],[12,2],[12,6],[12,7]],
+  "gaonfang":    [[12,3],[12,4],[12,5]],
+
+  "maginejab":   [[13,2],[13,5]],
+  "magineheavy": [[13,9],[13,0]],
+  "fortune":     [[13,0],[13,2],[13,9]],
+  "illusion":    [[13,5],[13,10]],
+
+  "vroonjab":    [[14,1],[14,2]],
+  "vroonheavy":  [[14,4],[14,5],[14,6]],
+  "pickhammer":  [[15,2],[15,0]],
+  "turbodash":   [[14,7],[14,6]],
+
+  "superup":     [[16,0],[16,1],[16,2],[16,3],[16,4],[16,5],[16,6],[16,7],[16,8]],
+  "superidle":   [[17,0],[17,1],[17,2],[17,3],[17,4],[17,6]],
+  "superwalk":   [[17,1],[17,3],[17,4],[17,6]],
+  "superrun":    [[18,0],[18,1],[18,2],[18,3]],
+  "superjump":   [[18,4]],
+  "superfall":   [[18,6]],
+  "superland":   [[18,7]],
+
+  "lance1":      [[19,0],[19,1]],
+  "lance2":      [[19,2],[19,3]],
+  "lance3":      [[19,4],[19,5]],
+  "lanceheavy":  [[19,4],[19,5],[19,6]],
+  "lanceup":     [[20,4],[20,2]],
+  "lancelow":    [[20,3],[20,1]],
+  "supernair":   [[20,0],[20,1]],
+  "superfair":   [[20,2],[20,3]],
+  "superbair":   [[20,1],[20,0]],
+  "superuair":   [[20,4]],
+  "superdair":   [[20,5]],
+
+  "superblock":  [[21,0],[21,1]],
+  "superhurt":   [[21,2],[21,3],[21,4]],
+  "superdowned": [[21,5],[21,6]],
+  "supergetup":  [[21,7]],
+
+  "superbuster": [[22,0],[22,1],[22,2]],
+  "kaijudrill":  [[22,4],[22,5],[22,6]],
+
+  "superkick":   [[23,0],[23,1],[23,2],[23,3],[23,4],[23,5],[23,7],[23,10]]
+ },
+
+ "fps": {
+  "idle": 6, "walk": 9, "run": 12,
+  "jumpstart": 12, "jump": 10, "jumpapex": 8, "jumpfall": 8, "landing": 12,
+  "light1": 14, "light2": 14, "light3": 14, "attack": 13, "crouchatk": 12,
+  "heavy": 11, "dashatk": 12, "uptilt": 11,
+  "nair": 12, "fair": 12, "bair": 12, "uair": 12, "dair": 12,
+  "block": 6, "stance": 6, "hurt": 7, "hurtheavy": 7, "downed": 6, "getup": 8,
+  "taunt": 6, "victory": 5,
+
+  "geartlinger": 16, "crank": 10, "vault": 11, "secchan": 9,
+  "gearswap": 10, "gearjuran": 10, "geargaon": 10, "gearmagine": 10, "gearvroon": 10,
+
+  "juranjab": 14, "juranheavy": 11, "juransword": 10, "juranshield": 10,
+  "gaonjab": 16, "gaonheavy": 13, "gaonclaw": 18, "gaonfang": 11,
+  "maginejab": 14, "magineheavy": 11, "fortune": 10, "illusion": 10,
+  "vroonjab": 13, "vroonheavy": 10, "pickhammer": 9, "turbodash": 11,
+
+  "superup": 12, "superidle": 6, "superwalk": 9, "superrun": 12,
+  "superjump": 10, "superfall": 8, "superland": 12,
+  "lance1": 13, "lance2": 13, "lance3": 12, "lanceheavy": 10,
+  "lanceup": 11, "lancelow": 11,
+  "supernair": 12, "superfair": 12, "superbair": 12, "superuair": 12, "superdair": 12,
+  "superblock": 6, "superhurt": 7, "superdowned": 6, "supergetup": 8,
+  "superbuster": 11, "kaijudrill": 12, "superkick": 9
+ }
+}

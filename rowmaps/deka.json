@@ -1,0 +1,41 @@
+{
+ "_comment": "DekaRed from 'dekared swat v2.png'. Slice with --row-gap 1 --row-minrun 20 --row-on 10.",
+ "_rowshift": "CRITICAL: at the default banding the column-number header MERGES into the idle row, making every row-0 cell 125px tall and ~114px wide -- header strip + his figure + the NEXT figure. In game that rendered him doubled for idle, walk and run. The tighter banding above splits the header into its own band, so DETECTED ROW N = SHEET ROW N-1 and the indices below are DETECTED rows. Do not crop the header off the image instead: slice_grid reads the column positions FROM that header, and removing it misaligns every column.",
+ "_skipped": "Cells omitted because they hold two figures (the run/tumble poses trail speed lines that bridge into the next column, so the blob detector legitimately joins them): [1,9] [1,10] [2,2] [2,4] [2,5] [6,7] [6,8] [6,12]. Also skipped: [1,0], which is wide enough to catch the row-label box in the left margin, and the hairline slivers [3,13] [4,5] [5,10] [9,3] [9,10] [9,14].",
+ "_dbaz": "Row 8's six D-BAZOOKA poses are near-identical in the source art -- he braces and holds the launcher. That is the sheet, not the slice.",
+ "anims": {
+  "idle":       [[1,1],[1,2],[1,3],[1,4],[1,5]],
+  "walk":       [[1,6],[1,7],[1,8]],
+  "run":        [[1,11],[1,12],[1,13],[1,14],[1,15]],
+  "jumpstart":  [[2,0],[2,1],[2,3]],
+  "jump":       [[2,6],[2,7]],
+  "jumpapex":   [[2,8],[2,9]],
+  "jumpfall":   [[2,10],[2,11]],
+  "landing":    [[2,12]],
+  "light1":     [[3,0],[3,1]],
+  "light2":     [[3,2],[3,3]],
+  "light3":     [[3,4],[3,5]],
+  "attack":     [[3,6],[3,7],[3,8]],
+  "crouchatk":  [[3,10],[3,11]],
+  "heavy":      [[4,0],[4,1],[4,2],[4,3],[4,4]],
+  "nair":       [[5,0],[5,1]],
+  "fair":       [[5,2],[5,3]],
+  "bair":       [[5,5],[5,6]],
+  "uair":       [[5,7],[5,8]],
+  "dair":       [[5,9]],
+  "block":      [[6,0],[6,1]],
+  "hurt":       [[6,2],[6,3],[6,4]],
+  "hurtheavy":  [[6,5],[6,9],[6,10]],
+  "dmag":       [[7,0],[7,1],[7,2],[7,3],[7,4],[7,5]],
+  "dbaz":       [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5]],
+  "battalizer": [[9,0],[9,2],[9,4],[9,5],[9,6],[9,7]],
+  "swatdrop":   [[10,0],[10,1],[10,3],[10,4],[10,5]]
+ },
+ "fps": {
+  "idle": 6, "walk": 9, "run": 12, "jumpstart": 12, "jump": 10, "jumpapex": 8,
+  "jumpfall": 8, "landing": 12, "light1": 14, "light2": 14, "light3": 14,
+  "attack": 13, "crouchatk": 12, "heavy": 11, "nair": 12, "fair": 12, "bair": 12,
+  "uair": 12, "dair": 12, "block": 6, "hurt": 7, "hurtheavy": 7,
+  "dmag": 12, "dbaz": 10, "battalizer": 12, "swatdrop": 14
+ }
+}

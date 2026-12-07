@@ -1,0 +1,35 @@
+{
+ "_comment": "TimeRed from 'timered v2.png'. Slice with --growx 0.80: his sword and arc poses are wider than the 73px column pitch, so at the default 0.30 the blade was clipped off the body and landed in the next column as a separate cell. The wide reach lets each body cell pull its own blade back in.",
+ "_skipped": "Rows 0-5 are the shared layout but this sheet leaves gaps and drops loose blade/spark fragments between poses, so the cell indices are NOT the standard contiguous runs -- e.g. row 0 c10 and row 2 c2/c3/c5/c10 are fragments, not frames. Indices below were read off a --dump montage. Rows 6-10 (blaster, bow, spin, Twin Vector, chrono clock) are unmapped: his kit is still the legacy special/sspecial shape and the beams already exist as fx sprites (volshot, vector, clock, volblue, vecblue, chexp).",
+ "_aerials": "Row 4 has no sub-labels, so nair/fair/bair/uair/dair were assigned by reading the poses: c8 spins through a full arc (nair), c2 slashes forward (fair), c5 faces away (bair), c7 swings overhead (uair), c0 is the crouched downward pose (dair).",
+ "anims": {
+  "idle":      [[0,0],[0,1],[0,2],[0,3],[0,4],[0,5]],
+  "walk":      [[0,6],[0,7],[0,8],[0,9]],
+  "run":       [[0,11],[0,12],[0,13],[0,14],[0,15]],
+  "jumpstart": [[1,0],[1,1],[1,3]],
+  "jump":      [[1,4],[1,5]],
+  "jumpapex":  [[1,6],[1,7]],
+  "jumpfall":  [[1,8]],
+  "landing":   [[1,9],[1,11],[1,12]],
+  "light1":    [[2,0],[2,1]],
+  "light2":    [[2,4]],
+  "light3":    [[2,6]],
+  "attack":    [[2,7],[2,8],[2,9]],
+  "crouchatk": [[2,11],[2,12]],
+  "heavy":     [[3,0],[3,2],[3,4],[3,6],[3,9]],
+  "nair":      [[4,8]],
+  "fair":      [[4,2],[4,3]],
+  "bair":      [[4,5]],
+  "uair":      [[4,7]],
+  "dair":      [[4,0]],
+  "block":     [[5,0],[5,1]],
+  "hurt":      [[5,2],[5,3],[5,5]],
+  "hurtheavy": [[5,6],[5,7],[5,9]]
+ },
+ "fps": {
+  "idle": 6, "walk": 9, "run": 12, "jumpstart": 12, "jump": 10, "jumpapex": 8,
+  "jumpfall": 8, "landing": 12, "light1": 14, "light2": 14, "light3": 14,
+  "attack": 13, "crouchatk": 12, "heavy": 11, "nair": 12, "fair": 12, "bair": 12,
+  "uair": 12, "dair": 12, "block": 6, "hurt": 7, "hurtheavy": 7
+ }
+}

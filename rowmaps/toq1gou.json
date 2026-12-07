@@ -1,0 +1,67 @@
+{
+ "_source": "toq1 v1.png (853x1844, 21 ruled rows, label gutter x0..79, numbered header y0..30). Sliced by slice_toq1.py.",
+ "_indexing": "[row, figure] -- figure is the Nth content cluster in that row, NOT a grid column. His poses drift right of the 16-column header by ~0.1 cell per column, so a grid cut halves the figures from column 6 onward. Indices were read off `python slice_toq1.py --probe --dump _toq1figs/` and eyeballed with view_toq1.py; re-check the whole file after any change to GAP/PROP_W/NECK_*/RULE_* in the slicer.",
+ "_skipped": "R7 f4 (31x10) and R7 f11, R14 f10 and R3 f9 are FX tails and loose stars rather than poses, and are deliberately unreferenced -- roster_test.js rejects any atlas frame under 12x14.",
+ "_wide": "R12 (rail slide), R17 (Hyper express), R19 and R20 are drawn as continuous scenery rather than per-pose cells and are never neck-cut. R17 f1 is 633px of express and is NOT an atlas frame -- it ships as the fx sprite `toqhyper`, fired as a projectile.",
+
+ "anims": {
+  "idle":      [[0,0],[0,1],[0,2],[0,3],[0,4],[0,5]],
+  "walk":      [[0,7],[0,8],[0,9],[0,10]],
+  "run":       [[1,0],[1,1],[1,2],[1,3],[1,4],[1,5]],
+  "jumpstart": [[1,6]],
+  "jump":      [[1,9]],
+  "jumpapex":  [[1,10]],
+  "jumpfall":  [[1,11]],
+  "landing":   [[1,6]],
+
+  "light1":    [[2,0],[2,1]],
+  "light2":    [[2,2],[2,3]],
+  "light3":    [[2,4],[2,5]],
+  "attack":    [[2,6],[2,7]],
+  "crouchatk": [[2,8],[2,9]],
+  "heavy":     [[3,0],[3,1],[3,3],[3,4],[3,5]],
+  "upsmash":   [[3,6],[3,7],[3,8]],
+
+  "nair":      [[4,0],[4,1]],
+  "fair":      [[4,2],[4,3]],
+  "bair":      [[4,4],[4,5]],
+  "uair":      [[4,6]],
+  "dair":      [[4,7]],
+
+  "block":     [[5,0],[5,1]],
+  "stance":    [[5,1]],
+  "hurt":      [[5,2],[5,3],[5,4]],
+  "hurtheavy": [[5,5],[5,6],[5,7]],
+  "downed":    [[5,8],[5,9],[5,10]],
+  "getup":     [[5,11]],
+
+  "norikae":   [[6,0],[6,1]],
+  "castred":   [[11,0],[11,1],[11,2],[11,3]],
+  "castblue":  [[7,0],[7,1],[7,2],[7,3]],
+  "castyellow":[[8,0],[8,1],[8,2]],
+  "castgreen": [[9,0],[9,1],[9,2]],
+  "castpink":  [[10,0],[10,1],[10,2]],
+
+  "railslide":  [[12,1],[12,2]],
+  "resshavault":[[13,0],[13,1],[13,2],[13,4]],
+  "crossgate":  [[14,9]],
+
+  "hypercast":  [[15,0],[15,1],[15,2],[15,3],[15,4],[15,5]],
+  "hypercombat":[[16,0],[16,1],[16,2],[16,4]],
+  "lasttrain":  [[17,0]],
+  "victory":    [[15,5],[15,6]]
+ },
+
+ "fps": {
+  "idle": 6, "walk": 9, "run": 12,
+  "jumpstart": 12, "jump": 10, "jumpapex": 8, "jumpfall": 8, "landing": 12,
+  "light1": 14, "light2": 14, "light3": 13, "attack": 13, "crouchatk": 12,
+  "heavy": 11, "upsmash": 11,
+  "nair": 12, "fair": 12, "bair": 12, "uair": 12, "dair": 11,
+  "block": 6, "stance": 6, "hurt": 7, "hurtheavy": 7, "downed": 6, "getup": 8,
+  "norikae": 12,
+  "castred": 12, "castblue": 13, "castyellow": 11, "castgreen": 10, "castpink": 14,
+  "railslide": 12, "resshavault": 12, "crossgate": 10,
+  "hypercast": 10, "hypercombat": 12, "lasttrain": 8, "victory": 7
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "_note": "Shared by BOTH V3 sheets. They use the same 25-row template, so one rowmap keeps the Javelin and Survi-Blade atlases structurally identical -- which is what lets the sheet swap read as the same fighter. Every column listed here carries art on BOTH sheets (checked against Sheet.occupancy()); where the two disagree the narrower set wins.",
+ "_rows": "0 idle | 1 walk | 2 walk-back | 3 dash | 4 crouch | 5 jump-neutral | 6 jump-fwd | 7 jump-back | 8 landing | 9 block | 10 block-crouch | 11 zcombo1 | 12 zcombo2 | 13 zcombo3 | 14 zcombo4 | 15 NEUTRAL-X | 16 SIDE-X | 17 UP-X | 18 DOWN-X | 19 hurt | 20 hurt-heavy | 21 knockdown | 22 getup | 23 victory | 24 ko",
+ "_aerials": "V3 ships no dedicated aerial attacks. fair/bair use the jump-forward and jump-backward rows, where he is already lunging with the weapon extended; uair uses the uppercut/sweep row; dair the down-special wind-up. nair uses the airborne jump-neutral frames.",
+ "fps": {
+  "idle": 7,
+  "walk": 11,
+  "run": 13,
+  "jumpstart": 14,
+  "jump": 9,
+  "jumpapex": 8,
+  "jumpfall": 9,
+  "landing": 14,
+  "block": 8,
+  "hurt": 11,
+  "hurtheavy": 10,
+  "downed": 8,
+  "getup": 11,
+  "victory": 8,
+  "light1": 15,
+  "light2": 15,
+  "light3": 14,
+  "heavy": 13,
+  "crouchatk": 13,
+  "nair": 11,
+  "fair": 12,
+  "bair": 12,
+  "uair": 13,
+  "dair": 12,
+  "castneutral": 13,
+  "castside": 13,
+  "staffvault": 13,
+  "castdown": 12
+ },
+ "anims": {
+  "idle": {
+   "row": 0
+  },
+  "walk": {
+   "row": 1
+  },
+  "run": {
+   "row": 3
+  },
+  "jumpstart": {
+   "row": 5,
+   "cols": [0, 1]
+  },
+  "jump": {
+   "row": 5,
+   "cols": [2, 3]
+  },
+  "jumpapex": {
+   "row": 5,
+   "cols": [4]
+  },
+  "jumpfall": {
+   "row": 5,
+   "cols": [5]
+  },
+  "landing": {
+   "row": 8
+  },
+  "block": {
+   "row": 9,
+   "max": 5
+  },
+  "crouchatk": {
+   "row": 4,
+   "cols": [2, 3, 4, 5]
+  },
+  "light1": {
+   "row": 11
+  },
+  "light2": {
+   "row": 12
+  },
+  "light3": {
+   "row": 13
+  },
+  "heavy": {
+   "row": 14
+  },
+  "nair": {
+   "row": 5,
+   "cols": [2, 3, 4]
+  },
+  "fair": {
+   "row": 6
+  },
+  "bair": {
+   "row": 7
+  },
+  "uair": {
+   "row": 14,
+   "max": 5
+  },
+  "dair": {
+   "row": 18,
+   "max": 4
+  },
+  "castneutral": {
+   "row": 15
+  },
+  "castside": {
+   "row": 16
+  },
+  "staffvault": {
+   "row": 17
+  },
+  "castdown": {
+   "row": 18
+  },
+  "hurt": {
+   "row": 19
+  },
+  "hurtheavy": {
+   "row": 20
+  },
+  "downed": {
+   "row": 21
+  },
+  "getup": {
+   "row": 22
+  },
+  "victory": {
+   "row": 23
+  }
+ },
+ "_format": "anim -> {row, cols?, max?}. A labelled row IS an animation, so by default every frame the artist drew in that row is used, in order -- no cherry-picking, which is what made the old atlas stutter. `cols` restricts a row that carries more than one animation; `max` caps the count.",
+ "_posecols": "Rows 15-18 are the four specials, and there the automatic pose/effect split cannot be trusted: the ground burst is a bigger connected mass than the fighter, so a size test picks the RUBBLE as the pose and culls him. These rows are therefore stated outright, read off the sheets cell by cell. Everything not listed here is an effect plate and is exported to assets/fx instead of into his frame list.",
+ "pose_cols": {
+  "javelin": {
+   "15": [0, 1, 2, 3, 4, 5, 8, 11],
+   "16": [0, 1, 3, 4, 5],
+   "17": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+   "18": [0, 1, 2, 3, 4, 6]
+  },
+  "survive": {
+   "15": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+   "16": [0, 1, 2, 3, 4, 5, 7, 10],
+   "17": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13],
+   "18": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+  }
+ },
+ "fx_rows": {
+  "javelin": {
+   "15": "brneutral",
+   "16": "brside",
+   "18": "brdown"
+  },
+  "survive": {
+   "15": "brneutral",
+   "16": "brside",
+   "18": "brdown"
+  }
+ },
+ "fx_suffix": {
+  "javelin": "",
+  "survive": "b"
+ },
+ "_fx": "Effect plates from the special rows go to assets/fx as <base><n><suffix>. The suffix lands AFTER the index because resolveFx() swaps art by appending 'b' to the name a def asked for -- so brneutral3 becomes brneutral3b on the Survi-Blade. Row 17 is not listed: both sheets draw the vault's jet into his own pose frames, so there is nothing left over to export."
+}

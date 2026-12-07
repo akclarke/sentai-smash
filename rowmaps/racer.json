@@ -1,0 +1,37 @@
+{
+ "_comment": "RedRacer BODY from 'red racer.png' (v1). v1 is the body source on purpose: its figures are 88px against v2's 66px, and Racer was the chunkiest fighter in the roster at 2.61x. v2 is the better sheet for EFFECTS -- its row 12 is a dedicated projectile bank with a variant per gear -- so the two are used together, body here and fx from there.",
+ "_rowshift": "IMPORTANT: this sheet's column-number header is 35px tall, above the 26px strip the slicer auto-drops, so it bands as row 0 and every sheet row lands one lower. Detected row N = sheet row N-1. The indices below are DETECTED rows.",
+ "_run": "The run cycle in row 1 does not line up with the 16-column grid -- its figures are wide and straddle the boundaries, so c11 is a bare fragment and c12/c14 carry a stray boot from their neighbour. Only c10, c13 and c15 hold a complete runner, so run is three frames rather than six. Raising --growx captures the whole figure but then merges it with the next one, which is worse.",
+ "_skipped": "[3,9] is a loose fist and [5,4] / [5,7] are loose arcs -- detached effects sitting between poses, not frames. Sheet rows 6-9 (Auto Blaster, Driving Attack, Rising Spin Kick, Twin Sword Crash) and row 10 (gear badges) are unmapped: his kit is still the legacy special/sspecial shape and would not reference them, and the badges/beams are fx sprites.",
+ "_aerials": "Row 4 has no sub-labels, so the five aerials were assigned by pose: c3 spins (nair), c1/c2 punch forward with the flame arc (fair), c5/c6 face away (bair), c8 is the rising kick (uair), c9 the downward dive (dair).",
+ "anims": {
+  "idle":      [[1,0],[1,1],[1,2],[1,3],[1,4],[1,5]],
+  "walk":      [[1,6],[1,7],[1,8],[1,9]],
+  "run":       [[1,10],[1,13],[1,15]],
+  "jumpstart": [[2,0],[2,1],[2,2]],
+  "jump":      [[2,3],[2,4]],
+  "jumpapex":  [[2,5],[2,6]],
+  "jumpfall":  [[2,7],[2,8],[2,9]],
+  "landing":   [[2,10],[2,11]],
+  "light1":    [[3,0],[3,1]],
+  "light2":    [[3,2],[3,3]],
+  "light3":    [[3,4],[3,5]],
+  "attack":    [[3,6],[3,7],[3,8]],
+  "crouchatk": [[3,10],[3,11]],
+  "heavy":     [[4,0],[4,1],[4,2],[4,3],[4,4],[4,5]],
+  "nair":      [[5,3]],
+  "fair":      [[5,1],[5,2]],
+  "bair":      [[5,5],[5,6]],
+  "uair":      [[5,8]],
+  "dair":      [[5,9]],
+  "block":     [[6,0],[6,1]],
+  "hurt":      [[6,2],[6,3],[6,4],[6,5]],
+  "hurtheavy": [[6,6],[6,7],[6,8]]
+ },
+ "fps": {
+  "idle": 6, "walk": 9, "run": 12, "jumpstart": 12, "jump": 10, "jumpapex": 8,
+  "jumpfall": 8, "landing": 12, "light1": 14, "light2": 14, "light3": 14,
+  "attack": 13, "crouchatk": 12, "heavy": 11, "nair": 12, "fair": 12, "bair": 12,
+  "uair": 12, "dair": 12, "block": 6, "hurt": 7, "hurtheavy": 7
+ }
+}

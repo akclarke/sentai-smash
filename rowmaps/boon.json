@@ -1,0 +1,35 @@
+{
+ "_comment": "BoonRed from 'boonred v2-1.png' (31 labelled rows, body frames in cols 0-7, effects in cols 8-15). Only the body columns are taken: his vehicles stay on the original FX sprites (car/dozer/dump/mixer/patrol/van/wagon), which is why no cols 8-15 appear here. Rows 8/9 (fwd+up tilt), 12/13/14 (side/up/down heavy), 23/24/25 (the three specials), 26/27 (119 transformation + finisher) and 28/29/30 (Champion mode, Boomboom Customize, Ultimate Burst) are on the sheet and unmapped -- his kit is still the legacy special/sspecial shape and would not reference them. Add them when that kit is modernised.",
+ "_skipped2": "Cell [11,7] is dropped as well, for a different reason: this sheet is prepped with an aggressive --degrid to strip its cell lattice, and that pass mistook the thin weapon in that one pose for a ruled line and erased most of it (28x51 -> 22x11). roster_test.js catches exactly this as a sliver frame. A milder degrid keeps the pose but leaves lattice lines inside other frames, which is the worse trade.",
+ "_skipped": "Cells [0,4] [1,5] [3,2] [4,3] [4,4] are omitted on purpose: this sheet packs its figures closer than the column pitch, and the slicer's bounding box swallowed the neighbouring pose, so each of those cells contains TWO characters and rendered the fighter doubled for one frame of the loop. Lowering --growx separates them but then breaks blob detection and every cell falls back to a full-column crop, which is worse. Dropping five frames from three looping animations is invisible in motion; run list_cells.py to re-check if this sheet is ever re-sliced.",
+ "anims": {
+  "idle":      [[0,0],[0,1],[0,2],[0,3],[0,5],[0,6]],
+  "walk":      [[1,0],[1,1],[1,2],[1,3],[1,4],[1,6]],
+  "run":       [[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6]],
+  "jumpstart": [[3,0],[3,1]],
+  "jump":      [[3,3],[3,4]],
+  "jumpapex":  [[4,0],[4,1],[4,2]],
+  "jumpfall":  [[4,5],[4,6]],
+  "landing":   [[5,0],[5,1],[5,2],[5,3],[5,4],[5,5]],
+  "light1":    [[6,0],[6,1]],
+  "light2":    [[6,2],[6,3]],
+  "light3":    [[6,4],[6,5],[6,6]],
+  "attack":    [[7,0],[7,1],[7,2],[7,3],[7,4],[7,5],[7,6],[7,7]],
+  "crouchatk": [[10,0],[10,1],[10,2],[10,3],[10,4],[10,5]],
+  "heavy":     [[11,0],[11,1],[11,2],[11,3],[11,4],[11,5],[11,6]],
+  "nair":      [[15,0],[15,1],[15,2],[15,3],[15,4],[15,5],[15,6]],
+  "fair":      [[16,0],[16,1],[16,2],[16,3],[16,4],[16,5],[16,6]],
+  "bair":      [[17,0],[17,1],[17,2],[17,3],[17,4],[17,5],[17,6]],
+  "uair":      [[18,0],[18,1],[18,2],[18,3],[18,4],[18,5]],
+  "dair":      [[19,0],[19,1],[19,2],[19,3],[19,4],[19,5],[19,6]],
+  "block":     [[20,0],[20,1],[20,2],[20,3],[20,4],[20,5]],
+  "hurt":      [[21,0],[21,1],[21,2],[21,3],[21,4],[21,5],[21,6]],
+  "hurtheavy": [[22,0],[22,1],[22,2],[22,3],[22,4],[22,5],[22,6],[22,7]]
+ },
+ "fps": {
+  "idle": 6, "walk": 9, "run": 12, "jumpstart": 12, "jump": 10, "jumpapex": 8,
+  "jumpfall": 8, "landing": 12, "light1": 14, "light2": 14, "light3": 14,
+  "attack": 13, "crouchatk": 12, "heavy": 11, "nair": 12, "fair": 12, "bair": 12,
+  "uair": 12, "dair": 12, "block": 6, "hurt": 7, "hurtheavy": 7
+ }
+}
